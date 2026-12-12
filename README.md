@@ -15,9 +15,9 @@ combining real-time agent states, task orchestration, scheduled automation and h
 
 ## Demo
 
-A short screen recording of a full workflow: Frank gives a task, Hermes routes it, the
-agents change state, a reviewer checks the result, a human approves it, and the finished
-result appears.
+A short screen recording of a full workflow: Frank gives a task, the Orchestrator routes
+it, the agents change state, a reviewer checks the result, a human approves it, and the
+finished result appears.
 
 ![Agent HQ demo](assets/hq-office.png)
 

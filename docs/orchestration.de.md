@@ -24,7 +24,7 @@ Diesen Ablauf geht die Demo-Aufnahme von Anfang bis Ende durch:
 
 1. **Ein Mensch erteilt eine Aufgabe.** Frank tippt sie ins Büro ein, oder klickt einen
    Schreibtisch und nutzt "Auftrag an &lt;Bot&gt;". Beides wird eine echte Aufgabe.
-2. **Hermes verteilt sie.** Die Aufgabe wird mit einem `assignee` (dem Profil des Agenten)
+2. **Der Orchestrator verteilt sie.** Die Aufgabe wird mit einem `assignee` (dem Profil des Agenten)
    geschrieben. Der Dispatcher nimmt sie für dieses Profil auf.
 3. **Die Agenten wechseln ihren Status.** Der Lease des zugewiesenen Agenten wird aktiv; im Büro
    setzt er sich hin und sein Badge springt auf *arbeitet*; sein Monitor zeigt seine Session.

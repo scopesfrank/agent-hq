@@ -15,9 +15,9 @@ menschliche Aufsicht in einem Bild.
 
 ## Demo
 
-Eine kurze Bildschirmaufnahme eines vollständigen Ablaufs: Frank erteilt eine Aufgabe, Hermes
-verteilt sie, die Agenten wechseln ihren Status, ein Reviewer prüft das Ergebnis, ein Mensch
-gibt frei, das fertige Ergebnis erscheint.
+Eine kurze Bildschirmaufnahme eines vollständigen Ablaufs: Frank erteilt eine Aufgabe, der
+Orchestrator verteilt sie, die Agenten wechseln ihren Status, ein Reviewer prüft das Ergebnis,
+ein Mensch gibt frei, das fertige Ergebnis erscheint.
 
 ![Agent HQ Demo](assets/hq-office.png)
 

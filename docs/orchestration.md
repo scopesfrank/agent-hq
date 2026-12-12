@@ -24,7 +24,7 @@ This is the workflow the demo recording walks through end to end:
 
 1. **A human gives a task.** Frank types it into the office, or clicks a desk and uses "order to
    &lt;agent&gt;". Either way it becomes a real task.
-2. **Hermes routes it.** The task is written with an `assignee` (the agent's profile). The
+2. **The Orchestrator routes it.** The task is written with an `assignee` (the agent's profile). The
    dispatcher picks it up for that profile.
 3. **The agents change state.** The assigned agent's lease goes active; in the office it sits down
    and its badge flips to *works*; its monitor shows its session. Other agents stay free or pick up
