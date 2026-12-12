@@ -9,8 +9,8 @@ deliberately strict: the presentation layer can read almost everything and write
 
 ## Layer 1 - Runtime (owns the truth)
 
-The runtime is the agent fleet itself. It is not part of this project; it is the system Hermes
-HQ observes. Its state lives in local stores:
+The runtime is the agent fleet itself. It is not part of this project; it is the system that
+Agent HQ observes. Its state lives in local stores:
 
 | Store | What it holds |
 |---|---|

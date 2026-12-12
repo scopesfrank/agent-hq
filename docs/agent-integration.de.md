@@ -14,7 +14,7 @@ definiert Name, Rolle, Modell, Farbe, Schreibtischposition, Persona und - entsch
 
 | Agent | Rolle | Modellfamilie | Profil |
 |---|---|---|---|
-| Hermes | Orchestrator | DeepSeek Flash | default |
+| Orchestrator | Orchestrator | DeepSeek Flash | default |
 | GPT | Texte & Lektorat | GPT-Klasse | gpt |
 | Frank Scopes | Video & Audio | DeepSeek Flash | frankscopes |
 | Compliance Nerd | Prüfung & Regeln | DeepSeek Flash | compliance-nerd |
