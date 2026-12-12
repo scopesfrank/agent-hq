@@ -1,0 +1,84 @@
+🌐 [English](architecture.md) · [Deutsch](architecture.de.md) · [Repo-Start](../README.de.md)
+
+# Systemarchitektur
+
+Hermes HQ ist ein Drei-Schichten-System. Die Schichten sind bewusst dünn und die Grenzen
+bewusst strikt: Die Präsentationsschicht darf fast alles lesen und fast nichts schreiben.
+
+![Architektur](diagrams/architecture.svg)
+
+## Schicht 1 - Runtime (besitzt die Wahrheit)
+
+Die Runtime ist die Agenten-Flotte selbst. Sie gehört nicht zu diesem Projekt; sie ist das
+System, das Hermes HQ beobachtet. Ihr Zustand liegt in lokalen Stores:
+
+| Store | Inhalt |
+|---|---|
+| `state.db` (eine pro Profil) | Sessions, Nachrichten, Turn-Leases, Async-Delegationen |
+| `kanban.db` + pro Board `kanban/boards/<slug>/kanban.db` | Aufgaben, Task-Runs, Task-Events, Kommentare |
+| `cron/jobs.json` | geplante Jobs, ihre Zeitpläne und Prompts |
+| `cron/executions.db` | Ausführungshistorie und Incidents |
+| `processes.json` | Hintergrund-Terminals |
+| `data/office-memory.json` | das eigene Kurzzeitgedächtnis des Büro-Chats (vom Bridge geschrieben) |
+
+Die Runtime ist die einzige Quelle der Wahrheit. Hermes HQ erfindet keinen Zustand; sagt ein
+Store nichts, zeigt die Szene nichts.
+
+## Schicht 2 - Bridge (eine dünne, überwiegend lesende API)
+
+Die Bridge ist ein einzelner Node-Prozess mit **null Fremdabhängigkeiten** (`node:http`,
+`node:fs`, `node:sqlite`). Sie liefert das statische Frontend aus und stellt eine kleine
+HTTP-API bereit:
+
+| Endpunkt | Methode | Liest / schreibt |
+|---|---|---|
+| `/api/bots` | GET | die Flottendefinition (Name, Rolle, Modell, Persona) |
+| `/api/status` | GET | echte Agentenaktivität aus Turn-Leases in `state.db` |
+| `/api/chat` | POST | proxy't einen Chat-Turn zum Modell des Agenten (Key bleibt serverseitig) |
+| `/api/crons` | GET | geplante Jobs und ihr nächster Lauf |
+| `/api/kanban` | GET / POST | liest das aggregierte Board; legt eine neue Aufgabe an |
+| `/api/thoughts` | GET | Gedanken je Agent und die letzten Session-Zeilen |
+| `/api/briefing` | GET | offene/blockierte Aufgaben plus die nächsten drei Cron-Läufe |
+| `/api/brainstorm` | POST | verteilt ein Thema an die Flotte, schreibt das Ergebnis auf Platte |
+| `/api/office-memory` | GET | das persistierte Gedächtnis des Büro-Chats |
+| `/api/health` | GET | Liveness für die Boot-Sequenz des Frontends |
+
+Zwei Designregeln halten die Bridge zusammen:
+
+1. **Standardmäßig lesend.** Jeder Store wird `{ readOnly: true }` geöffnet. Die einzigen
+   Schreibvorgänge sind die zwei, die ein Mensch explizit auslöst: eine neue Aufgabe
+   (`POST /api/kanban`) und die eigene Gedächtnisdatei des Büro-Chats.
+2. **Kein Secret über die Grenze.** Der Modell-API-Key wird serverseitig aufgelöst (aus der
+   Umgebung oder einem Profil-`.env`) und verlässt den Prozess nie. Der Browser sieht ihn nie.
+
+## Schicht 3 - Präsentation (Three.js im Browser)
+
+Das Frontend ist eine Three.js-Szene (gerendert mit Bloom und Umgebungslicht) plus die
+Spiel- und Board-Overlays. Sie pollt die Bridge in einem Intervall und gleicht das Gerenderte
+gegen die API-Antworten ab. Nichts in der Präsentationsschicht ist eine Zustandsquelle; sie ist
+eine Projektion.
+
+Zentrale Eigenschaften:
+
+- **Nur lokale Assets.** Three.js und seine Addons sind ins Repository eingebunden; zur Laufzeit
+  gibt es keinen CDN-Aufruf.
+- **Deterministischer Start mit sichtbarem Fehler.** Scheitert der Szenenaufbau, zeigt die UI ein
+  Fehler-Overlay statt eines endlosen "wird aufgebaut"-Zustands.
+- **Flüssig, aber begrenzt.** Bewegung ist WASD plus Maus-Look mit 15 Kollisionsboxen; ein Agent,
+  der 2,5 s nicht vorankommt, gibt sein Ziel auf statt endlos zu laufen.
+
+## Warum drei Schichten
+
+Die Trennung existiert, damit das *beobachtete* System und das *beobachtende* System sich nicht
+gegenseitig beschädigen können. Die Flotte kann neu gestartet, umkonfiguriert oder beschädigt
+werden, ohne die Konsole anzufassen; die Konsole kann neu geladen oder ersetzt werden, ohne die
+Flotte anzufassen. Die einzige Kopplung ist der Lesevertrag der Bridge. Das macht die Kennzahlen
+in [operations-metrics.de.md](operations-metrics.de.md) vertrauenswürdig: Sie werden aus der
+Runtime gelesen, nicht von der Konsole gemeldet.
+
+## Datenfluss in einer Zeile
+
+`state.db / kanban.db / jobs.json  ->  Bridge (lesendes SQL + JSON)  ->  HTTP-API  ->  Three.js-Szene`
+
+Die Gegenrichtung sind exakt zwei Pfeile: `menschliche Aktion -> POST /api/kanban -> Aufgabe in
+der Runtime`.

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="Hermes HQ state synchronization: state is derived from runtime bookkeeping, not self-reported">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8b949e"/>
+    </marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#54d3a1"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ff5d5d"/>
+    </marker>
+    <style>
+      .bg{fill:#0d1117}.panel{fill:#161b22;stroke:#30363d;stroke-width:1.5;rx:12}
+      .h{fill:#e6edf3;font:700 15px 'Segoe UI',Arial,sans-serif}
+      .sub{fill:#8b949e;font:400 11.5px 'Segoe UI',Arial,sans-serif}
+      .box{fill:#1c2430;stroke:#30363d;stroke-width:1;rx:8}
+      .boxt{fill:#e6edf3;font:600 12.5px 'Segoe UI',Arial,sans-serif}
+      .mono{fill:#c9d1d9;font:500 11px Consolas,monospace}
+      .green{fill:#54d3a1;font:700 12.5px 'Segoe UI',Arial,sans-serif}
+      .red{fill:#ff7b7b;font:600 12px 'Segoe UI',Arial,sans-serif}
+      .flow{stroke:#8b949e;stroke-width:2;fill:none}
+      .flowg{stroke:#54d3a1;stroke-width:2;fill:none}
+      .flowr{stroke:#ff5d5d;stroke-width:2;fill:none;stroke-dasharray:5 5}
+      .lbl{fill:#8b949e;font:500 11px 'Segoe UI',Arial,sans-serif}
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="960" height="520"/>
+
+  <!-- Col 1: agent activity -->
+  <rect class="panel" x="28" y="40" width="250" height="440"/>
+  <text class="h" x="48" y="72">Agent activity</text>
+  <text class="sub" x="48" y="92">what actually happens</text>
+  <rect class="box" x="48" y="112" width="210" height="52"/><text class="boxt" x="64" y="135">works</text><text class="sub" x="64" y="153">a turn is running</text>
+  <rect class="box" x="48" y="176" width="210" height="52"/><text class="boxt" x="64" y="199">thinks</text><text class="sub" x="64" y="217">model call in flight</text>
+  <rect class="box" x="48" y="240" width="210" height="52"/><text class="boxt" x="64" y="263">idle / free</text><text class="sub" x="64" y="281">nothing pending</text>
+  <rect class="box" x="48" y="304" width="210" height="52"/><text class="boxt" x="64" y="327">stalls</text><text class="sub" x="64" y="345">no progress</text>
+  <rect class="box" x="48" y="368" width="210" height="52"/><text class="boxt" x="64" y="391">background work</text><text class="sub" x="64" y="409">sub-agents / cron</text>
+  <rect class="box" x="48" y="432" width="210" height="34"/><text class="red" x="64" y="454">self-report: rejected</text>
+
+  <!-- Col 2: bookkeeping -->
+  <rect class="panel" x="356" y="40" width="250" height="440"/>
+  <text class="h" x="376" y="72">Runtime bookkeeping</text>
+  <text class="sub" x="376" y="92">records the agent cannot write</text>
+  <rect class="box" x="376" y="112" width="210" height="52"/><text class="boxt" x="392" y="135">turn lease</text><text class="mono" x="392" y="153">state.db</text>
+  <rect class="box" x="376" y="176" width="210" height="52"/><text class="boxt" x="392" y="199">async delegation</text><text class="mono" x="392" y="217">state.db</text>
+  <rect class="box" x="376" y="240" width="210" height="52"/><text class="boxt" x="392" y="263">task event</text><text class="mono" x="392" y="281">kanban.db</text>
+  <rect class="box" x="376" y="304" width="210" height="52"/><text class="boxt" x="392" y="327">cron execution</text><text class="mono" x="392" y="345">executions.db</text>
+  <rect class="box" x="376" y="368" width="210" height="52"/><text class="boxt" x="392" y="391">background process</text><text class="mono" x="392" y="409">processes.json</text>
+
+  <!-- Col 3: derived state -->
+  <rect class="panel" x="684" y="40" width="248" height="440"/>
+  <text class="h" x="704" y="72">Derived office state</text>
+  <text class="sub" x="704" y="92">computed by the bridge</text>
+  <rect class="box" x="704" y="112" width="208" height="52"/><text class="green" x="720" y="135">works (sits, types)</text><text class="sub" x="720" y="153">monitor shows session</text>
+  <rect class="box" x="704" y="176" width="208" height="52"/><text class="green" x="720" y="199">thinks (dots)</text>
+  <rect class="box" x="704" y="240" width="208" height="52"/><text class="green" x="720" y="263">free (gray)</text>
+  <rect class="box" x="704" y="304" width="208" height="52"/><text class="green" x="720" y="327">background tasks</text><text class="sub" x="720" y="345">thought console</text>
+  <rect class="box" x="704" y="368" width="208" height="52"/><text class="green" x="720" y="391">plays / browsing</text><text class="sub" x="720" y="409">free agent, non-work</text>
+
+  <!-- flows -->
+  <path class="flowg" d="M 278 150 L 356 140" marker-end="url(#ag)"/>
+  <path class="flowg" d="M 278 200 L 356 200" marker-end="url(#ag)"/>
+  <path class="flowg" d="M 278 260 L 356 264" marker-end="url(#ag)"/>
+  <path class="flowg" d="M 278 330 L 356 330" marker-end="url(#ag)"/>
+  <path class="flowg" d="M 278 394 L 356 392" marker-end="url(#ag)"/>
+  <path class="flow" d="M 606 140 L 684 136" marker-end="url(#a)"/>
+  <path class="flow" d="M 606 200 L 684 200" marker-end="url(#a)"/>
+  <path class="flow" d="M 606 264 L 684 264" marker-end="url(#a)"/>
+  <path class="flow" d="M 606 330 L 684 328" marker-end="url(#a)"/>
+  <path class="flow" d="M 606 392 L 684 392" marker-end="url(#a)"/>
+  <text class="lbl" x="292" y="240" transform="rotate(90 292 240)">observed</text>
+  <text class="lbl" x="624" y="240" transform="rotate(90 624 240)">derived</text>
+
+  <!-- rejected self-report -->
+  <path class="flowr" d="M 258 449 L 704 449" marker-end="url(#ar)"/>
+  <text class="red" x="470" y="470" text-anchor="middle">an agent never sets its own badge</text>
+</svg>

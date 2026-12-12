@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-label="Hermes HQ three-layer architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8b949e"/>
+    </marker>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#f5c542"/>
+    </marker>
+    <style>
+      .bg { fill: #0d1117; }
+      .panel { fill: #161b22; stroke: #30363d; stroke-width: 1.5; rx: 12; }
+      .layerlabel { fill: #8b949e; font: 600 13px 'Segoe UI', Arial, sans-serif; letter-spacing: 1.5px; }
+      .title { fill: #e6edf3; font: 700 18px 'Segoe UI', Arial, sans-serif; }
+      .sub { fill: #8b949e; font: 400 12px 'Segoe UI', Arial, sans-serif; }
+      .box { fill: #1c2430; stroke: #30363d; stroke-width: 1; rx: 8; }
+      .boxt { fill: #e6edf3; font: 600 12.5px 'Segoe UI', Arial, sans-serif; }
+      .chip { fill: #0d1117; stroke: #30363d; stroke-width: 1; rx: 6; }
+      .chipt { fill: #c9d1d9; font: 500 11px 'Consolas', monospace; }
+      .accent { fill: #f5c542; font: 700 13px 'Segoe UI', Arial, sans-serif; }
+      .flow { stroke: #8b949e; stroke-width: 2; fill: none; }
+      .flowgold { stroke: #f5c542; stroke-width: 2; fill: none; }
+      .flowlbl { fill: #8b949e; font: 500 11px 'Segoe UI', Arial, sans-serif; }
+      .goldlbl { fill: #f5c542; font: 600 11px 'Segoe UI', Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="960" height="640"/>
+
+  <!-- Layer 3: Presentation -->
+  <text class="layerlabel" x="32" y="46">LAYER 3 &#183; PRESENTATION</text>
+  <rect class="panel" x="32" y="56" width="896" height="104"/>
+  <rect class="box" x="52" y="78" width="300" height="60"/>
+  <text class="boxt" x="70" y="104">Three.js scene (browser)</text>
+  <text class="sub" x="70" y="124">agents &#183; boards &#183; monitors &#183; thought console</text>
+  <rect class="chip" x="380" y="92" width="150" height="30"/><text class="chipt" x="394" y="112">poll every N s</text>
+  <rect class="chip" x="548" y="92" width="180" height="30"/><text class="chipt" x="562" y="112">no state of its own</text>
+  <rect class="chip" x="744" y="92" width="164" height="30"/><text class="chipt" x="758" y="112">local assets only</text>
+
+  <!-- arrows presentation <-> bridge -->
+  <path class="flow" d="M 220 160 L 220 214" marker-end="url(#arrow)"/>
+  <text class="flowlbl" x="232" y="192">HTTP GET (read)</text>
+  <path class="flowgold" d="M 470 214 L 470 160" marker-end="url(#arrowGold)"/>
+  <text class="goldlbl" x="482" y="192">POST create task (only write)</text>
+
+  <!-- Layer 2: Bridge -->
+  <text class="layerlabel" x="32" y="244">LAYER 2 &#183; BRIDGE</text>
+  <rect class="panel" x="32" y="254" width="896" height="128" stroke="#f5c542" stroke-width="1.5"/>
+  <text class="accent" x="52" y="282">Bridge &#183; server.mjs &#183; zero dependencies (node:http, node:fs, node:sqlite)</text>
+  <rect class="chip" x="52" y="296" width="86" height="28"/><text class="chipt" x="64" y="315">/api/bots</text>
+  <rect class="chip" x="146" y="296" width="94" height="28"/><text class="chipt" x="158" y="315">/api/status</text>
+  <rect class="chip" x="248" y="296" width="86" height="28"/><text class="chipt" x="260" y="315">/api/chat</text>
+  <rect class="chip" x="342" y="296" width="92" height="28"/><text class="chipt" x="354" y="315">/api/crons</text>
+  <rect class="chip" x="442" y="296" width="100" height="28"/><text class="chipt" x="454" y="315">/api/kanban</text>
+  <rect class="chip" x="550" y="296" width="104" height="28"/><text class="chipt" x="562" y="315">/api/thoughts</text>
+  <rect class="chip" x="662" y="296" width="100" height="28"/><text class="chipt" x="674" y="315">/api/briefing</text>
+  <rect class="chip" x="770" y="296" width="140" height="28"/><text class="chipt" x="782" y="315">/api/office-memory</text>
+  <rect class="chip" x="52" y="332" width="110" height="28"/><text class="chipt" x="64" y="351">/api/brainstorm</text>
+  <rect class="chip" x="170" y="332" width="96" height="28"/><text class="chipt" x="182" y="351">/api/health</text>
+  <text class="sub" x="280" y="352">opens every store read-only &#183; API key resolved server-side, never sent to the browser</text>
+
+  <!-- arrows bridge <-> runtime -->
+  <path class="flow" d="M 300 382 L 300 452" marker-end="url(#arrow)"/>
+  <text class="flowlbl" x="312" y="422">read-only SQL / JSON</text>
+  <path class="flowgold" d="M 660 452 L 660 382" marker-end="url(#arrowGold)"/>
+  <text class="goldlbl" x="672" y="422">write task (single write)</text>
+
+  <!-- Layer 1: Runtime -->
+  <text class="layerlabel" x="32" y="482">LAYER 1 &#183; RUNTIME (owns the truth)</text>
+  <rect class="panel" x="32" y="492" width="896" height="120"/>
+  <rect class="box" x="52" y="514" width="164" height="76"/>
+  <text class="boxt" x="66" y="540">state.db</text>
+  <text class="sub" x="66" y="560">sessions &#183; messages</text>
+  <text class="sub" x="66" y="578">leases &#183; delegations</text>
+  <rect class="box" x="228" y="514" width="164" height="76"/>
+  <text class="boxt" x="242" y="540">kanban.db + boards</text>
+  <text class="sub" x="242" y="560">tasks &#183; runs &#183; events</text>
+  <text class="sub" x="242" y="578">comments</text>
+  <rect class="box" x="404" y="514" width="164" height="76"/>
+  <text class="boxt" x="418" y="540">cron/jobs.json</text>
+  <text class="sub" x="418" y="560">scheduled jobs</text>
+  <text class="sub" x="418" y="578">schedules</text>
+  <rect class="box" x="580" y="514" width="164" height="76"/>
+  <text class="boxt" x="594" y="540">executions.db</text>
+  <text class="sub" x="594" y="560">run history</text>
+  <text class="sub" x="594" y="578">incidents</text>
+  <rect class="box" x="756" y="514" width="152" height="76"/>
+  <text class="boxt" x="770" y="540">processes.json</text>
+  <text class="sub" x="770" y="560">background</text>
+  <text class="sub" x="770" y="578">terminals</text>
+</svg>

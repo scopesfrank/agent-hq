@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Hermes HQ governance: fail-closed release gate and four control points">
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8b949e"/>
+    </marker>
+    <marker id="gg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#f5c542"/>
+    </marker>
+    <marker id="gr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ff5d5d"/>
+    </marker>
+    <style>
+      .bg{fill:#0d1117}.panel{fill:#161b22;stroke:#30363d;stroke-width:1.5;rx:12}
+      .h{fill:#e6edf3;font:700 16px 'Segoe UI',Arial,sans-serif}
+      .sub{fill:#8b949e;font:400 11.5px 'Segoe UI',Arial,sans-serif}
+      .box{fill:#1c2430;stroke:#30363d;stroke-width:1;rx:10}
+      .bt{fill:#e6edf3;font:600 13px 'Segoe UI',Arial,sans-serif}
+      .bs{fill:#8b949e;font:400 10.5px 'Segoe UI',Arial,sans-serif}
+      .gate{fill:#2a2113;stroke:#f5c542;stroke-width:1.5;rx:10}
+      .gt{fill:#f5c542;font:700 13px 'Segoe UI',Arial,sans-serif}
+      .stop{fill:#2a1414;stroke:#ff5d5d;stroke-width:1.5;rx:10}
+      .stt{fill:#ff7b7b;font:700 12.5px 'Segoe UI',Arial,sans-serif}
+      .flow{stroke:#8b949e;stroke-width:2;fill:none}
+      .flowg{stroke:#f5c542;stroke-width:2;fill:none}
+      .flowr{stroke:#ff5d5d;stroke-width:2;fill:none}
+      .lbl{fill:#8b949e;font:500 11px 'Segoe UI',Arial,sans-serif}
+      .ok{fill:#54d3a1;font:600 11px 'Segoe UI',Arial,sans-serif}
+      .no{fill:#ff7b7b;font:600 11px 'Segoe UI',Arial,sans-serif}
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="960" height="400"/>
+
+  <text class="h" x="28" y="42">Fail-closed release gate</text>
+  <text class="sub" x="28" y="62">on doubt, stop - the system prefers to look broken over looking fine when it is not</text>
+
+  <!-- flow -->
+  <rect class="box" x="28" y="96" width="210" height="80"/>
+  <text class="bt" x="48" y="130">Proposed action</text>
+  <text class="bs" x="48" y="150">create task / assign / release</text>
+
+  <path class="flow" d="M 238 136 L 300 136" marker-end="url(#g)"/>
+
+  <rect class="gate" x="304" y="86" width="200" height="100"/>
+  <text class="gt" x="326" y="122">Gate</text>
+  <text class="bs" x="326" y="144" fill="#c9a227">checks + human release</text>
+  <text class="bs" x="326" y="164" fill="#c9a227">required</text>
+
+  <path class="flowg" d="M 504 116 L 600 100" marker-end="url(#gg)"/>
+  <text class="ok" x="512" y="92">pass</text>
+  <path class="flowr" d="M 504 160 L 600 200" marker-end="url(#gr)"/>
+  <text class="no" x="512" y="196">fail</text>
+
+  <rect class="box" x="604" y="62" width="200" height="76"/>
+  <text class="bt" x="624" y="94">Human releases</text>
+  <text class="bs" x="624" y="114">the only path to "done"</text>
+
+  <rect class="stop" x="604" y="172" width="200" height="76"/>
+  <text class="stt" x="624" y="204">Stop</text>
+  <text class="bs" x="624" y="224" fill="#e0a0a0">no release, no write</text>
+
+  <path class="flow" d="M 804 100 L 872 100" marker-end="url(#g)"/>
+  <path class="flow" d="M 804 210 L 872 210" marker-end="url(#g)"/>
+  <rect class="box" x="876" y="76" width="56" height="48" stroke="#54d3a1"/>
+  <text class="bt" x="888" y="106" fill="#54d3a1">done</text>
+  <rect class="box" x="876" y="186" width="56" height="48" stroke="#ff5d5d"/>
+  <text class="bt" x="890" y="216" fill="#ff7b7b">halt</text>
+
+  <!-- four control points -->
+  <text class="lbl" x="28" y="300">FOUR CONTROL POINTS</text>
+  <rect class="box" x="28" y="312" width="222" height="68"/><text class="bt" x="44" y="340">1 - Read-only by default</text><text class="bs" x="44" y="360">every store opened read-only</text>
+  <rect class="box" x="260" y="312" width="222" height="68"/><text class="bt" x="276" y="340">2 - Human release gate</text><text class="bs" x="276" y="360">nothing done by itself</text>
+  <rect class="box" x="492" y="312" width="222" height="68"/><text class="bt" x="508" y="340">3 - No model/provider change</text><text class="bs" x="508" y="360">operator-only, outside the console</text>
+  <rect class="box" x="724" y="312" width="208" height="68"/><text class="bt" x="740" y="340">4 - Explicit actions</text><text class="bs" x="740" y="360">create / assign / release only</text>
+</svg>

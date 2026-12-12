@@ -1,0 +1,112 @@
+🌐 [English](README.md) · [Deutsch](README.de.md)
+
+# Hermes HQ - Interactive 3D Operations Center for Autonomous AI Agents
+
+A spatial interface for monitoring, coordinating and managing a multi-agent AI ecosystem,
+combining real-time agent states, task orchestration, scheduled automation and human oversight.
+
+[![hermes-hq docs](https://github.com/scopesfrank/hermes-hq/actions/workflows/docs-ci.yml/badge.svg)](https://github.com/scopesfrank/hermes-hq/actions/workflows/docs-ci.yml)
+
+> **This is a technical case study, not the product source.** The productive code
+> (the Node server, the Three.js scene, the agent configuration) stays private. This
+> repository documents the architecture, the data flow and the operating model, and backs
+> every number with a real source. See [SECURITY.md](SECURITY.md) for what is deliberately
+> excluded.
+
+## Demo
+
+A short screen recording of a full workflow: Frank gives a task, Hermes routes it, the
+agents change state, a reviewer checks the result, a human approves it, and the finished
+result appears.
+
+![Hermes HQ demo](assets/hq-office.png)
+
+`assets/hermes-hq-demo.mp4` (screen capture, ~60 s). Boards that would show personal notes,
+local file paths or internal process commands are redacted before publication.
+
+## The idea in one minute
+
+Hermes HQ turns a fleet of autonomous AI agents into something you can *see* and *walk
+through*. Each agent is a character in a browser-based 3D office. You move through the room
+with WASD, walk up to a desk and talk to an agent; the agent answers with its real model.
+The scene is not an animation on top of a mock: every state you see is read from the running
+agent runtime.
+
+- An agent who **works** sits at its desk and types; its monitor shows the last lines of its
+  real session.
+- An agent who **thinks** has a row of dots over its head.
+- The **Kanban board** on the wall is the live task board; new cards you type in land in the
+  real dispatcher queue.
+- The **thought console** shows what the fleet is doing right now and in the background
+  (sub-agents, cron runs, background terminals, running tasks).
+- A **server rack** blinks faster when an agent is actually working.
+
+The point of the project is the same as the point of an operations center: make a distributed,
+mostly autonomous system legible to the human responsible for it, so that oversight is a
+glance, not an investigation.
+
+## What this case study covers
+
+| Section | What it shows |
+|---|---|
+| [Architecture](docs/architecture.md) | Zero-dependency Node backend, browser front-end, the data sources it reads |
+| [Agent integration](docs/agent-integration.md) | How the fleet is wired: profiles, models, personas, routing |
+| [Event & status sync](docs/event-status-sync.md) | How agent state reaches the scene without a push channel |
+| [Orchestration](docs/orchestration.md) | Task intake, dispatch, review and the human release gate |
+| [Governance & human control](docs/governance.md) | Fail-closed gates, the release gate, EU AI Act and privacy |
+| [Challenges & decisions](docs/adr/decisions.md) | The hard parts and the architecture decisions behind them |
+| [Operating metrics](docs/operations-metrics.md) | Anonymized, aggregated numbers from the live runtime |
+
+## Architecture at a glance
+
+![Architecture](docs/diagrams/architecture.svg)
+
+The system has three layers. A **runtime** layer (the agent fleet: profiles, sessions,
+scheduled jobs, task boards) owns the truth. A **bridge** layer (a single zero-dependency
+Node process) reads that truth read-only and exposes it over a small HTTP API. A **presentation**
+layer (Three.js in the browser) polls the API and renders it. There is no write path from the
+scene into the runtime except through the same gates a human would use: create a task, assign
+it, release it.
+
+## Measured scope
+
+All numbers below are read from the live runtime on the case-study date and are aggregated
+and anonymized. No raw records, paths or session content are published. See
+[Operating metrics](docs/operations-metrics.md) for the method.
+
+| Metric | Value |
+|---|---|
+| Agents in the fleet | 7 |
+| Agent profiles with their own runtime state | 10 |
+| Task boards aggregated | 6 |
+| Tasks recorded across all boards | 63 |
+| Task runs | 138 |
+| Task events | 18,141 |
+| Agent sessions recorded | 1,339 |
+| Messages exchanged | 120,290 |
+| Scheduled jobs | 7 |
+| Scheduled executions | 395 |
+| First-party lines of code | 3,694 |
+
+## Limits and open work
+
+- **Single-operator by design.** The current build is a one-person console: no multi-user
+  accounts, no WebSocket fan-out. It is a working operations center for one operator, not a
+  multi-tenant product.
+- **Polling, not streaming.** State is pulled on an interval; there is no event bus. This is
+  a deliberate trade-off (see [ADR-4](docs/adr/decisions.md)), not a finished decision.
+- **Per-agent voice is deferred.** Text-to-speech per agent needs the matching local audio
+  hardware and voices; it is stubbed, not shipped.
+- **The scene is a mirror, not a control plane.** The only actions it performs are the ones a
+  human explicitly triggers (create task, assign, release). It never changes an agent's model,
+  provider or permissions.
+
+## Reproducing the numbers
+
+The metrics are read-only aggregates over local SQLite stores and the job file. The method
+and the exact queries are documented in [docs/operations-metrics.md](docs/operations-metrics.md)
+so the numbers can be re-derived on any machine that runs the fleet.
+
+## License
+
+MIT - see [LICENSE](LICENSE).

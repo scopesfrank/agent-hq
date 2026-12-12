@@ -1,0 +1,37 @@
+{
+  "snapshot_date": "2026-12-12",
+  "timezone": "Europe/Berlin",
+  "source": "read-only aggregate over local runtime stores (see docs/operations-metrics.md)",
+  "fleet": {
+    "agents_with_desk": 7,
+    "profiles_with_state": 10,
+    "boards_aggregated": 6
+  },
+  "tasks": {
+    "total": 63,
+    "by_status": { "done": 53, "archived": 6, "blocked": 3, "triage": 1 },
+    "distinct_assignees": 8,
+    "runs": 138,
+    "events": 18141,
+    "comments": 130
+  },
+  "runtime": {
+    "sessions": 1339,
+    "messages": 120290,
+    "async_delegations": 66
+  },
+  "scheduled": {
+    "jobs": 7,
+    "executions": 395,
+    "by_status": { "completed": 356, "failed": 28, "missed": 5, "unknown": 5, "cancelled": 1 },
+    "incidents": 13
+  },
+  "code": {
+    "server_mjs": 605,
+    "scene_hq2_js": 2260,
+    "games_js": 507,
+    "textures_js": 178,
+    "index_html": 144,
+    "first_party_total": 3694
+  }
+}

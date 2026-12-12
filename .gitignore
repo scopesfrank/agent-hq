@@ -1,0 +1,31 @@
+# Runtime and scratch artefacts (never published)
+node_modules/
+__pycache__/
+.pytest_cache/
+dist/
+build/
+coverage/
+*.log
+
+# Data stores and runtime memory (never published)
+*.db
+*.sqlite
+data/
+
+# Secrets and keys
+.env
+.env.*
+*.key
+*.pem
+
+# Media that must be reviewed before publication
+*.wav
+*.glb
+*.safetensors
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
