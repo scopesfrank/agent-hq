@@ -2,7 +2,7 @@
 
 # Technical challenges and architecture decisions
 
-The interesting engineering in Hermes HQ is not the 3D. It is making a living multi-agent system
+The interesting engineering in Agent HQ is not the 3D. It is making a living multi-agent system
 observable without lying about it. These are the decisions that carried the weight.
 
 ## ADR-1 - Bind to real runtime profiles, not a mock

@@ -1,5 +1,5 @@
 # Workflow name identifies the repo: the GitHub badge shows this exact string as its label.
-name: hermes-hq docs
+name: agent-hq docs
 
 on:
   push:

@@ -15,7 +15,7 @@ wie ein nachdenkender Agent, wenn man nicht an der richtigen Stelle nachsieht. E
 lässt Agenten ihren Status selbst melden; genau das ist das Signal, dem man nicht trauen kann,
 denn ein feststeckender Agent meldet nichts, oder schlimmer: "alles gut".
 
-Hermes HQ löst das, indem es den Agenten nicht fragt. Es leitet jeden Zustand aus einer externen,
+Agent HQ löst das, indem es den Agenten nicht fragt. Es leitet jeden Zustand aus einer externen,
 schwer fälschbaren Aufzeichnung ab: der Buchhaltung der Runtime selbst.
 
 ## Zustand wird abgeleitet, nicht gemeldet

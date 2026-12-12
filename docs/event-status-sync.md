@@ -15,7 +15,7 @@ thinking, unless you look at the right place. A naive dashboard lets agents repo
 status; that is exactly the signal you cannot trust, because a stuck agent reports nothing, or
 worse, reports "fine".
 
-Hermes HQ solves this by refusing to ask the agent. It derives every state from an external,
+Agent HQ solves this by refusing to ask the agent. It derives every state from an external,
 hard-to-fake record: the runtime's own bookkeeping.
 
 ## State is derived, not reported

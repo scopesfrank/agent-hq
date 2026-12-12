@@ -2,7 +2,7 @@
 
 # System architecture
 
-Hermes HQ is a three-layer system. The layers are deliberately thin and the boundaries are
+Agent HQ is a three-layer system. The layers are deliberately thin and the boundaries are
 deliberately strict: the presentation layer can read almost everything and write almost nothing.
 
 ![Architecture](diagrams/architecture.svg)
@@ -21,7 +21,7 @@ HQ observes. Its state lives in local stores:
 | `processes.json` | background terminals |
 | `data/office-memory.json` | the office chat's own short-term memory (written by the bridge) |
 
-The runtime is the single source of truth. Hermes HQ never invents a state; if a store says
+The runtime is the single source of truth. Agent HQ never invents a state; if a store says
 nothing, the scene shows nothing.
 
 ## Layer 2 - Bridge (a thin, read-mostly API)

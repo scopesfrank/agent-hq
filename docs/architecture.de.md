@@ -2,7 +2,7 @@
 
 # Systemarchitektur
 
-Hermes HQ ist ein Drei-Schichten-System. Die Schichten sind bewusst dünn und die Grenzen
+Agent HQ ist ein Drei-Schichten-System. Die Schichten sind bewusst dünn und die Grenzen
 bewusst strikt: Die Präsentationsschicht darf fast alles lesen und fast nichts schreiben.
 
 ![Architektur](diagrams/architecture.svg)
@@ -10,7 +10,7 @@ bewusst strikt: Die Präsentationsschicht darf fast alles lesen und fast nichts 
 ## Schicht 1 - Runtime (besitzt die Wahrheit)
 
 Die Runtime ist die Agenten-Flotte selbst. Sie gehört nicht zu diesem Projekt; sie ist das
-System, das Hermes HQ beobachtet. Ihr Zustand liegt in lokalen Stores:
+System, das Agent HQ beobachtet. Ihr Zustand liegt in lokalen Stores:
 
 | Store | Inhalt |
 |---|---|
@@ -21,7 +21,7 @@ System, das Hermes HQ beobachtet. Ihr Zustand liegt in lokalen Stores:
 | `processes.json` | Hintergrund-Terminals |
 | `data/office-memory.json` | das eigene Kurzzeitgedächtnis des Büro-Chats (vom Bridge geschrieben) |
 
-Die Runtime ist die einzige Quelle der Wahrheit. Hermes HQ erfindet keinen Zustand; sagt ein
+Die Runtime ist die einzige Quelle der Wahrheit. Agent HQ erfindet keinen Zustand; sagt ein
 Store nichts, zeigt die Szene nichts.
 
 ## Schicht 2 - Bridge (eine dünne, überwiegend lesende API)

@@ -3,7 +3,7 @@
 # Governance and human control
 
 An operations center for autonomous agents is only useful if the human can actually intervene and
-if the system cannot quietly do the wrong thing. Hermes HQ is built around that constraint.
+if the system cannot quietly do the wrong thing. Agent HQ is built around that constraint.
 
 ![Governance](diagrams/governance-gate.svg)
 
@@ -15,7 +15,7 @@ if the system cannot quietly do the wrong thing. Hermes HQ is built around that 
 2. **Human release gate.** Work is not "done" until a human says so. The office can *show* done; it
    cannot *declare* done. This mirrors the fail-closed release gate used across the wider system: if
    the gate is not satisfied, the release does not happen.
-3. **No model or provider changes from the console.** There is no code path in Hermes HQ that
+3. **No model or provider changes from the console.** There is no code path in Agent HQ that
    changes an agent's model, provider or permissions. Those are operator-only changes, made outside
    the console. The console observes and requests; it does not reconfigure.
 4. **Explicit, single-purpose actions.** The only mutations are: create a task, assign it, release
@@ -53,7 +53,7 @@ the policy-as-code side.
 
 ## What oversight looks like in practice
 
-Oversight in Hermes HQ is a glance, not an investigation:
+Oversight in Agent HQ is a glance, not an investigation:
 
 - Walk the room and see who is working, thinking, free or blocked.
 - Read the board for what is open, blocked or waiting on a human.

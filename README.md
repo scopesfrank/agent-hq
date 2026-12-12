@@ -1,11 +1,11 @@
 🌐 [English](README.md) · [Deutsch](README.de.md)
 
-# Hermes HQ - Interactive 3D Operations Center for Autonomous AI Agents
+# Agent HQ - Interactive 3D Operations Center for Autonomous AI Agents
 
 A spatial interface for monitoring, coordinating and managing a multi-agent AI ecosystem,
 combining real-time agent states, task orchestration, scheduled automation and human oversight.
 
-[![hermes-hq docs](https://github.com/scopesfrank/hermes-hq/actions/workflows/docs-ci.yml/badge.svg)](https://github.com/scopesfrank/hermes-hq/actions/workflows/docs-ci.yml)
+[![agent-hq docs](https://github.com/scopesfrank/agent-hq/actions/workflows/docs-ci.yml/badge.svg)](https://github.com/scopesfrank/agent-hq/actions/workflows/docs-ci.yml)
 
 > **This is a technical case study, not the product source.** The productive code
 > (the Node server, the Three.js scene, the agent configuration) stays private. This
@@ -19,14 +19,14 @@ A short screen recording of a full workflow: Frank gives a task, Hermes routes i
 agents change state, a reviewer checks the result, a human approves it, and the finished
 result appears.
 
-![Hermes HQ demo](assets/hq-office.png)
+![Agent HQ demo](assets/hq-office.png)
 
-`assets/hermes-hq-demo.mp4` (screen capture, ~60 s). Boards that would show personal notes,
+`assets/agent-hq-demo.mp4` (screen capture, ~60 s). Boards that would show personal notes,
 local file paths or internal process commands are redacted before publication.
 
 ## The idea in one minute
 
-Hermes HQ turns a fleet of autonomous AI agents into something you can *see* and *walk
+Agent HQ turns a fleet of autonomous AI agents into something you can *see* and *walk
 through*. Each agent is a character in a browser-based 3D office. You move through the room
 with WASD, walk up to a desk and talk to an agent; the agent answers with its real model.
 The scene is not an animation on top of a mock: every state you see is read from the running

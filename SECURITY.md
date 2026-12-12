@@ -2,7 +2,7 @@
 
 # Security and redaction policy
 
-Hermes HQ is published as a **sanitized technical case study**. The productive source stays
+Agent HQ is published as a **sanitized technical case study**. The productive source stays
 private. This page states exactly what is excluded and how the published artefacts are checked.
 
 ## What is deliberately not in this repository

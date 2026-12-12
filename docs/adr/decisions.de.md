@@ -2,7 +2,7 @@
 
 # Technische Herausforderungen und Architekturentscheidungen
 
-Die interessante Ingenieursarbeit in Hermes HQ ist nicht das 3D. Es ist, ein lebendes
+Die interessante Ingenieursarbeit in Agent HQ ist nicht das 3D. Es ist, ein lebendes
 Multi-Agenten-System beobachtbar zu machen, ohne darüber zu lügen. Das sind die Entscheidungen,
 die getragen haben.
 

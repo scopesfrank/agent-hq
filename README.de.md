@@ -1,12 +1,12 @@
 🌐 [English](README.md) · [Deutsch](README.de.md)
 
-# Hermes HQ - Interaktives 3D-Operations-Center für autonome KI-Agenten
+# Agent HQ - Interaktives 3D-Operations-Center für autonome KI-Agenten
 
 Eine räumliche Oberfläche zum Überwachen, Koordinieren und Steuern eines Multi-Agenten-KI-
 Ökosystems: Echtzeit-Agentenstatus, Aufgaben-Orchestrierung, geplante Automatisierung und
 menschliche Aufsicht in einem Bild.
 
-[![hermes-hq docs](https://github.com/scopesfrank/hermes-hq/actions/workflows/docs-ci.yml/badge.svg)](https://github.com/scopesfrank/hermes-hq/actions/workflows/docs-ci.yml)
+[![agent-hq docs](https://github.com/scopesfrank/agent-hq/actions/workflows/docs-ci.yml/badge.svg)](https://github.com/scopesfrank/agent-hq/actions/workflows/docs-ci.yml)
 
 > **Dies ist eine technische Fallstudie, nicht der Produktiv-Quellcode.** Der produktive Code
 > (der Node-Server, die Three.js-Szene, die Agenten-Konfiguration) bleibt privat. Dieses
@@ -19,15 +19,15 @@ Eine kurze Bildschirmaufnahme eines vollständigen Ablaufs: Frank erteilt eine A
 verteilt sie, die Agenten wechseln ihren Status, ein Reviewer prüft das Ergebnis, ein Mensch
 gibt frei, das fertige Ergebnis erscheint.
 
-![Hermes HQ Demo](assets/hq-office.png)
+![Agent HQ Demo](assets/hq-office.png)
 
-`assets/hermes-hq-demo.mp4` (Bildschirmaufnahme, ca. 60 s). Tafeln, die persönliche Notizen,
+`assets/agent-hq-demo.mp4` (Bildschirmaufnahme, ca. 60 s). Tafeln, die persönliche Notizen,
 lokale Dateipfade oder interne Prozessbefehle zeigen würden, werden vor der Veröffentlichung
 unkenntlich gemacht.
 
 ## Die Idee in einer Minute
 
-Hermes HQ macht eine Flotte autonomer KI-Agenten zu etwas, das man *sehen* und *durchlaufen*
+Agent HQ macht eine Flotte autonomer KI-Agenten zu etwas, das man *sehen* und *durchlaufen*
 kann. Jeder Agent ist eine Figur in einem browserbasierten 3D-Büro. Man bewegt sich mit WASD
 durch den Raum, geht an einen Schreibtisch und spricht mit einem Agenten; der Agent antwortet
 mit seinem echten Modell. Die Szene ist keine Animation über einem Mock: Jeder sichtbare

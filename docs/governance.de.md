@@ -3,7 +3,7 @@
 # Governance und menschliche Kontrolle
 
 Ein Operations Center für autonome Agenten ist nur nützlich, wenn der Mensch wirklich eingreifen
-kann und das System nicht still das Falsche tun kann. Hermes HQ ist um diese Einschränkung herum
+kann und das System nicht still das Falsche tun kann. Agent HQ ist um diese Einschränkung herum
 gebaut.
 
 ![Governance](diagrams/governance-gate.svg)
@@ -16,7 +16,7 @@ gebaut.
 2. **Menschliches Freigabe-Gate.** Arbeit ist nicht "erledigt", bis ein Mensch es sagt. Das Büro
    kann erledigt *zeigen*; es kann erledigt nicht *erklären*. Das spiegelt das Fail-Closed-
    Release-Gate des weiteren Systems: Ist das Gate nicht erfüllt, erfolgt keine Freigabe.
-3. **Keine Modell- oder Provider-Wechsel aus der Konsole.** Es gibt keinen Codepfad in Hermes HQ,
+3. **Keine Modell- oder Provider-Wechsel aus der Konsole.** Es gibt keinen Codepfad in Agent HQ,
    der Modell, Provider oder Rechte eines Agenten ändert. Das sind Betreiber-Änderungen, außerhalb
    der Konsole vorgenommen. Die Konsole beobachtet und bittet; sie rekonfiguriert nicht.
 4. **Explizite Aktionen mit einem Zweck.** Die einzigen Mutationen sind: eine Aufgabe anlegen,
@@ -57,7 +57,7 @@ steht in der breiteren Governance-Referenz.
 
 ## Wie Aufsicht in der Praxis aussieht
 
-Aufsicht in Hermes HQ ist ein Blick, keine Untersuchung:
+Aufsicht in Agent HQ ist ein Blick, keine Untersuchung:
 
 - Durch den Raum gehen und sehen, wer arbeitet, denkt, frei oder blockiert ist.
 - Das Board lesen: was offen, blockiert oder beim Menschen wartend ist.

@@ -2,7 +2,7 @@
 
 # Sicherheit und Redaktionsrichtlinie
 
-Hermes HQ wird als **sanitisierte technische Fallstudie** veröffentlicht. Der Produktiv-Quellcode
+Agent HQ wird als **sanitisierte technische Fallstudie** veröffentlicht. Der Produktiv-Quellcode
 bleibt privat. Diese Seite benennt genau, was ausgeschlossen ist und wie die veröffentlichten
 Artefakte geprüft werden.
 
