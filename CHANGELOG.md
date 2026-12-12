@@ -3,6 +3,11 @@
 All notable changes to this case study are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+- Renamed the project from "Hermes HQ" to "Agent HQ" (repository `hermes-hq` -> `agent-hq`, demo asset `hermes-hq-demo.mp4` -> `agent-hq-demo.mp4`, all references updated).
+
 ## [1.0.0] - 2026-12-12
 
 ### Added
