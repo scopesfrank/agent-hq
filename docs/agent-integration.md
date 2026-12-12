@@ -14,7 +14,7 @@ to. The office reads this file at startup.
 
 | Agent | Role | Model family | Profile |
 |---|---|---|---|
-| Orchestrator | Orchestrator | DeepSeek Flash | default |
+| Orchestrator | Routing & coordination | DeepSeek Flash | default |
 | GPT | Text & editing | GPT-class | gpt |
 | Frank Scopes | Video & audio | DeepSeek Flash | frankscopes |
 | Compliance Nerd | Review & rules | DeepSeek Flash | compliance-nerd |
