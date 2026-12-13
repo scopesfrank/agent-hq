@@ -13,6 +13,17 @@ combining real-time agent states, task orchestration, scheduled automation and h
 > every number with a real source. See [SECURITY.md](SECURITY.md) for what is deliberately
 > excluded.
 
+## Highlights
+
+- **A live mirror, not a demo reel.** The scene renders the state of a real, running multi-agent
+  fleet - sessions, task board, scheduled jobs - read read-only from the runtime.
+- **Spatial oversight.** A browser 3D office: walk the room, each agent at its desk, its monitor
+  showing the last lines of its real session.
+- **Honest state.** Every agent state is derived from bookkeeping the agents cannot write, so a
+  stuck agent cannot look busy ([ADR-2](docs/adr/decisions.md)).
+- **Read-mostly by design.** The bridge opens every store read-only; the only writes are the two a
+  human triggers ([ADR-5](docs/adr/decisions.md)).
+
 ## Demo
 
 A short screen recording of a full workflow: Frank gives a task, the Orchestrator routes

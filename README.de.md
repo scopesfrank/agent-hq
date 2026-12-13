@@ -13,6 +13,17 @@ menschliche Aufsicht in einem Bild.
 > Repository dokumentiert Architektur, Datenfluss und Betriebsmodell und belegt jede Zahl mit
 > einer echten Quelle. Was bewusst ausgeschlossen ist, steht in [SECURITY.md](SECURITY.md).
 
+## Highlights
+
+- **Ein lebender Spiegel, keine Demo-Show.** Die Szene rendert den Zustand einer echten, laufenden
+  Multi-Agenten-Flotte - Sessions, Aufgaben-Board, geplante Jobs - nur lesend aus der Runtime.
+- **Räumliche Aufsicht.** Ein 3D-Büro im Browser: durch den Raum laufen, jeder Agent an seinem
+  Schreibtisch, sein Monitor zeigt die letzten Zeilen seiner echten Session.
+- **Ehrlicher Zustand.** Jeder Agentenstatus wird aus Buchhaltung abgeleitet, die die Agenten nicht
+  schreiben können - ein feststeckender Agent kann nicht beschäftigt wirken ([ADR-2](docs/adr/decisions.de.md)).
+- **Read-mostly by Design.** Die Bridge öffnet jeden Store nur lesend; die einzigen Schreibvorgänge
+  sind die zwei, die ein Mensch auslöst ([ADR-5](docs/adr/decisions.de.md)).
+
 ## Demo
 
 Eine kurze Bildschirmaufnahme eines vollständigen Ablaufs: Frank erteilt eine Aufgabe, der
