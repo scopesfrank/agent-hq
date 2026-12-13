@@ -23,7 +23,7 @@ private. This page states exactly what is excluded and how the published artefac
 ## Redaction of the demo recording
 
 The screen recording and screenshots would, unedited, show surfaces that can carry task-specific
-text: the session monitor (last lines of a real session), the thought console, the Kanban cards and
+text: the session monitor (last lines of a real session), the Thought Board, the Kanban cards and
 the chat. Before any recording is published:
 
 1. Any board, monitor or overlay that shows personal notes, local file paths or internal process

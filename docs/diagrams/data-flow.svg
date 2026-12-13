@@ -54,7 +54,7 @@
   <rect class="box" x="704" y="112" width="208" height="52"/><text class="green" x="720" y="135">works (sits, types)</text><text class="sub" x="720" y="153">monitor shows session</text>
   <rect class="box" x="704" y="176" width="208" height="52"/><text class="green" x="720" y="199">thinks (dots)</text>
   <rect class="box" x="704" y="240" width="208" height="52"/><text class="green" x="720" y="263">free (gray)</text>
-  <rect class="box" x="704" y="304" width="208" height="52"/><text class="green" x="720" y="327">background tasks</text><text class="sub" x="720" y="345">thought console</text>
+  <rect class="box" x="704" y="304" width="208" height="52"/><text class="green" x="720" y="327">background tasks</text><text class="sub" x="720" y="345">Thought Board</text>
   <rect class="box" x="704" y="368" width="208" height="52"/><text class="green" x="720" y="391">plays / browsing</text><text class="sub" x="720" y="409">free agent, non-work</text>
 
   <!-- flows -->

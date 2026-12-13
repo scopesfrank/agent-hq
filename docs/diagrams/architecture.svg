@@ -31,7 +31,7 @@
   <rect class="panel" x="32" y="56" width="896" height="104"/>
   <rect class="box" x="52" y="78" width="300" height="60"/>
   <text class="boxt" x="70" y="104">Three.js scene (browser)</text>
-  <text class="sub" x="70" y="124">agents &#183; boards &#183; monitors &#183; thought console</text>
+  <text class="sub" x="70" y="124">agents &#183; boards &#183; monitors &#183; Thought Board</text>
   <rect class="chip" x="380" y="92" width="150" height="30"/><text class="chipt" x="394" y="112">poll every N s</text>
   <rect class="chip" x="548" y="92" width="180" height="30"/><text class="chipt" x="562" y="112">no state of its own</text>
   <rect class="chip" x="744" y="92" width="164" height="30"/><text class="chipt" x="758" y="112">local assets only</text>

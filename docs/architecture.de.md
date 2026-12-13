@@ -61,10 +61,11 @@ eine Projektion.
 Zentrale Eigenschaften:
 
 - **Nur lokale Assets.** Three.js und seine Addons sind ins Repository eingebunden; zur Laufzeit
-  gibt es keinen CDN-Aufruf.
+  gibt es keinen CDN-Aufruf. Die Möbel werden aus 10 GLB-Modellen geladen, die im Repository
+  liegen (in Blender erstellt); prozedurale Geometrie ist nur der Fallback, falls ein Modell fehlt.
 - **Deterministischer Start mit sichtbarem Fehler.** Scheitert der Szenenaufbau, zeigt die UI ein
   Fehler-Overlay statt eines endlosen "wird aufgebaut"-Zustands.
-- **Flüssig, aber begrenzt.** Bewegung ist WASD plus Maus-Look mit 15 Kollisionsboxen; ein Agent,
+- **Flüssig, aber begrenzt.** Bewegung ist WASD plus Maus-Look mit 21 Kollisionsboxen; ein Agent,
   der 2,5 s nicht vorankommt, gibt sein Ziel auf statt endlos zu laufen.
 
 ## Warum drei Schichten

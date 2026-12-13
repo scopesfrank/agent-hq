@@ -25,7 +25,7 @@ Artefakte geprüft werden.
 
 Die Bildschirmaufnahme und die Screenshots würden unbearbeitet Flächen zeigen, die
 aufgabenspezifischen Text tragen können: den Session-Monitor (letzte Zeilen einer echten Session),
-die Gedanken-Console, die Kanban-Karten und den Chat. Vor jeder Veröffentlichung einer Aufnahme:
+das Thought Board, die Kanban-Karten und den Chat. Vor jeder Veröffentlichung einer Aufnahme:
 
 1. Jede Tafel, jeder Monitor und jedes Overlay, das persönliche Notizen, lokale Dateipfade oder
    interne Prozessbefehle zeigt, wird **unkenntlich gemacht** (verdeckt oder verwischt).

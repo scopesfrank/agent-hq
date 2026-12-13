@@ -59,10 +59,11 @@ the API responses. Nothing in the presentation layer is a source of state; it is
 Key properties:
 
 - **Local assets only.** Three.js and its addons are vendored into the repository; there is no
-  CDN call at runtime.
+  CDN call at runtime. The furniture is loaded from 10 GLB models that ship in the repository
+  (authored in Blender); procedural geometry is only the fallback if a model is missing.
 - **Deterministic boot with visible failure.** If the scene fails to build, the UI shows an
   error overlay instead of an endless "building" state.
-- **Fluid but bounded.** Movement is WASD plus mouse-look with 15 collision boxes; an agent that
+- **Fluid but bounded.** Movement is WASD plus mouse-look with 21 collision boxes; an agent that
   cannot make progress for 2.5 s gives up its target instead of walking forever.
 
 ## Why three layers
