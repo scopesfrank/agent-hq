@@ -26,11 +26,16 @@ The screen recording and screenshots would, unedited, show surfaces that can car
 text: the session monitor (last lines of a real session), the Thought Board, the Kanban cards and
 the chat. Before any recording is published:
 
-1. Any board, monitor or overlay that shows personal notes, third-party data, local file paths or
-   credentials is **redacted** (covered or blurred).
-2. Surfaces that show only **agent identity and state** (name, role, badge, position) and the
-   operator's own task titles are shown as-is, after review.
-3. The recording is reviewed against this policy and approved by the operator before publication.
+1. Any board, monitor or overlay that shows **personal notes, third-party data, local file paths,
+   credentials, session content or channel/session identifiers** is redacted (covered or blurred);
+   these categories are never published.
+2. Surfaces showing **agent identity and state** (name, role, badge, position) are shown
+   unredacted; the operator's own project task titles may be shown only after review.
+3. The recording is reviewed frame by frame against this policy before publication.
+
+The current recording and screenshots were reviewed against this policy and explicitly approved
+by the operator (2026-12-13). They show the operator's own system only - no personal notes,
+third-party data, file paths, credentials or session content are visible.
 
 The screenshots in `assets/` are checked against the same rules.
 
