@@ -30,8 +30,10 @@ hard-to-fake record: the runtime's own bookkeeping.
 | **background tasks** | async delegations, cron runs, background terminals, running board tasks | four independent runtime records |
 
 The key property: an agent cannot set its own badge. The badge is computed by the bridge from
-records the agent does not control. If an agent stalls, its lease expires and the office shows
-it as free, not as working.
+records the agent does not control, so it reflects *detected activity*. The honest limit: a valid
+lease means a turn is running, not that it is making progress - a turn can hold a lease while
+producing little. If an agent stalls and its lease expires, the office shows it as free, not as
+working.
 
 ## The synchronization loop
 

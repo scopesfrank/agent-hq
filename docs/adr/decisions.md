@@ -24,8 +24,10 @@ reports its own status is useless, because a stuck agent reports nothing.
 **Decision.** Every office state is computed by the bridge from external runtime records (turn
 leases, delegations, task events), never set by the agent.
 
-**Consequence.** An agent cannot fake "working". If it stalls, its lease expires and it shows as
-free. Honesty over flattery, by construction.
+**Consequence.** An agent cannot fake "working": the state reflects *detected activity* (a real
+lease), not a self-report, and a stalled agent whose lease expires shows as free. The limit is
+stated honestly too - a still-valid lease is evidence of activity, not proof of useful progress;
+the office shows that a turn is running, not that it is producing value.
 
 ## ADR-3 - A single zero-dependency Node bridge
 

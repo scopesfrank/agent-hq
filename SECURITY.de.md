@@ -6,6 +6,16 @@ Agent HQ wird als **sanitisierte technische Fallstudie** veröffentlicht. Der Pr
 bleibt privat. Diese Seite benennt genau, was ausgeschlossen ist und wie die veröffentlichten
 Artefakte geprüft werden.
 
+## Zwei Kategorien veröffentlichter Inhalte
+
+Dieses Repository veröffentlicht zwei klar getrennte Arten von Inhalten:
+
+1. **Aggregate** (die Betriebskennzahlen): nur Zählungen und Statusverteilungen - keine
+   Aufgabentitel, -texte, Session-Texte, Pfade oder IDs. Siehe [operations-metrics.de.md](docs/operations-metrics.de.md).
+2. **Freigegebene Demo-Inhalte** (die Demo-Aufnahme und die Screenshots): einzeln gegen die
+   Redaktionsrichtlinie unten geprüft. Sie dürfen Agenten-Identität und -Status sowie eigene,
+   geprüfte Aufgabentitel des Betreibers zeigen.
+
 ## Was bewusst nicht in diesem Repository ist
 
 - **Produktiv-Quellcode.** Die Node-Bridge, die Three.js-Szene, die Minigames und die Agenten-

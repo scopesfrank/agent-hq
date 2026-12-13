@@ -6,6 +6,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Fixed
+- **Demo description corrected.** The recording shows an interactive walkthrough through Agent HQ in its built-in **simulation mode**, not a live end-to-end workflow; the same surfaces are synchronized with the real fleet in production. Updated README and orchestration (EN/DE).
+- **Status-reliability claim softened.** The office shows *detected activity* (a live turn lease), not proof of useful progress: a valid lease can persist without meaningful progress. Updated README, ADR-2, agent-integration and event-status-sync (EN/DE).
+- **Two published categories made explicit.** SECURITY and operations-metrics now separate *aggregates* (counts only, no titles/session text/paths/ids) from *approved demo content* (the recording and screenshots, individually reviewed, may show the operator's own project task titles).
 - Corrected the "control plane" framing: the scene is a **bounded control surface** (create / assign / delegate tasks, follow-up tickets, status moves, chat turns, brainstorm), not a pure mirror. The bridge's write set is now described as a small explicit set (create task, status move, brainstorm result, office memory) instead of "two writes". Applied in README, governance, architecture and ADR-5 (EN/DE).
 
 ### Changed

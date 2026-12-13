@@ -95,14 +95,18 @@ SELECT status, COUNT(*) FROM executions GROUP BY status;
 SELECT COUNT(*) FROM cron_incidents;        -- 13
 ```
 
-## Was bewusst *nicht* veröffentlicht wird
+## Was bewusst *nicht* in den Kennzahlen veröffentlicht wird
+
+Die Kennzahlen sind reine Aggregate. Davon bewusst ausgeschlossen:
 
 - Keine Aufgabentitel, keine Aufgabentexte, keine Kommentare.
 - Keine Session-Inhalte, kein Nachrichtentext, keine Modell-Prompts oder -Ausgaben.
 - Keine Dateipfade, keine inhaltlich verknüpften Profilnamen, keine Kanal- oder Session-IDs.
 - Keine Rohdatensätze irgendeiner Art. Nur Zählungen und Statusverteilungen.
 
-Die vollständige Redaktionsrichtlinie steht in [SECURITY.md](../SECURITY.de.md).
+Das gilt für die **Aggregate**. Die veröffentlichte **Demo-Aufnahme und die Screenshots** sind eine
+eigene, einzeln geprüfte Kategorie: freigegebene Inhalte, die eigene Aufgabentitel des Betreibers
+zeigen dürfen. Richtlinie und beide Kategorien stehen in [SECURITY.md](../SECURITY.de.md).
 
 ## Reproduktion
 

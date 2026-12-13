@@ -93,14 +93,18 @@ SELECT status, COUNT(*) FROM executions GROUP BY status;
 SELECT COUNT(*) FROM cron_incidents;        -- 13
 ```
 
-## What is deliberately *not* published
+## What is deliberately *not* published in the metrics
+
+The metrics are aggregates only. Deliberately excluded from them:
 
 - No task titles, no task bodies, no comments.
 - No session content, no message text, no model prompts or outputs.
 - No file paths, no profile names tied to content, no channel or session identifiers.
 - No raw database rows of any kind. Only counts and status distributions.
 
-See [SECURITY.md](../SECURITY.md) for the full redaction policy.
+This governs the **aggregates**. The published **demo recording and screenshots** are a separate,
+individually reviewed category: approved content that may show the operator's own project task
+titles. See [SECURITY.md](../SECURITY.md) for the redaction policy and the two categories.
 
 ## Reproducing
 

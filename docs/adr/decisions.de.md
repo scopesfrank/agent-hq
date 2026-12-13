@@ -26,8 +26,11 @@ meldet nichts.
 **Entscheidung.** Jeder Büro-Zustand wird von der Bridge aus externen Runtime-Aufzeichnungen
 (Turn-Leases, Delegationen, Task-Events) berechnet, nie vom Agenten gesetzt.
 
-**Konsequenz.** Ein Agent kann "arbeitet" nicht fälschen. Steht er still, läuft sein Lease ab und er
-zeigt sich als frei. Ehrlichkeit statt Gefälligkeit, durch Konstruktion.
+**Konsequenz.** Ein Agent kann "arbeitet" nicht fälschen: Der Status spiegelt *erkannte Aktivität*
+(einen echten Lease), keine Selbstauskunft; ein feststeckender Agent, dessen Lease abläuft, zeigt
+sich als frei. Auch die Grenze wird ehrlich benannt - ein noch gültiger Lease belegt Aktivität,
+nicht zwingend sinnvollen Fortschritt; das Büro zeigt, dass ein Turn läuft, nicht dass er Wert
+erzeugt.
 
 ## ADR-3 - Eine einzelne Node-Bridge ohne Abhängigkeiten
 

@@ -17,9 +17,10 @@ eine Ereignishistorie. Die im Büro gerenderten Status sind die echten Dispatche
 Über das laufende System am Tag der Fallstudie: **64 Aufgaben, 136 Task-Runs, 18.104 Task-Events,
 131 Kommentare**, auf **1 Board**, mit **8 verschiedenen Zuständigen**.
 
-## Der Sechs-Schritt-Ablauf, den die Demo zeigt
+## Der Sechs-Schritt-Ablauf, den das Büro abbildet
 
-Diesen Ablauf geht die Demo-Aufnahme von Anfang bis Ende durch:
+Das ist das Betriebsmodell, um das das Büro gebaut ist. (Die veröffentlichte Aufnahme zeigt das
+Büro im eingebauten Simulationsmodus, also die Flächen statt eines Live-Laufs.)
 
 1. **Ein Mensch erteilt eine Aufgabe.** Frank tippt sie ins Büro ein, oder klickt einen
    Schreibtisch und nutzt "Auftrag an &lt;Bot&gt;". Beides wird eine echte Aufgabe.
@@ -35,8 +36,8 @@ Diesen Ablauf geht die Demo-Aufnahme von Anfang bis Ende durch:
 6. **Das fertige Ergebnis wird präsentiert.** Die Aufgabe landet in *erledigt*; das Büro
    spiegelt das.
 
-Der Sinn der Demo ist, dass die Schritte 2 bis 4 nicht über einem Mock erzählt werden: Sie sind
-als echte Statuswechsel sichtbar, von der Runtime getrieben, und Schritt 5 ist ein echtes Gate.
+Im Produktivbetrieb werden die Schritte 2 bis 4 nicht über einem Mock erzählt: Sie sind als echte
+Statuswechsel sichtbar, von der Runtime getrieben, und Schritt 5 ist ein echtes Gate.
 
 ## Wie eine Aufgabe aus dem Büro entsteht
 

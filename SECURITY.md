@@ -5,6 +5,16 @@
 Agent HQ is published as a **sanitized technical case study**. The productive source stays
 private. This page states exactly what is excluded and how the published artefacts are checked.
 
+## Two categories of published content
+
+This repository publishes two clearly separate kinds of content:
+
+1. **Aggregates** (the operating metrics): counts and status distributions only - no task titles,
+   bodies, session text, paths or identifiers. See [operations-metrics.md](docs/operations-metrics.md).
+2. **Approved demo content** (the demo recording and screenshots): reviewed individually against the
+   redaction policy below. It may show agent identity and state and the operator's own, reviewed
+   project task titles.
+
 ## What is deliberately not in this repository
 
 - **Product source code.** The Node bridge, the Three.js scene, the mini-games and the agent

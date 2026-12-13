@@ -15,20 +15,21 @@ combining real-time agent states, task orchestration, scheduled automation and h
 
 ## Highlights
 
-- **A live mirror, not a demo reel.** The scene renders the state of a real, running multi-agent
-  fleet - sessions, task board, scheduled jobs - read read-only from the runtime.
+- **A live view in production, not a mock.** The scene renders the state of a real, running
+  multi-agent fleet - sessions, task board, scheduled jobs - read read-only from the runtime.
 - **Spatial oversight.** A browser 3D office: walk the room, each agent at its desk, its monitor
   showing the last lines of its real session.
-- **Honest state.** Every agent state is derived from bookkeeping the agents cannot write, so a
-  stuck agent cannot look busy ([ADR-2](docs/adr/decisions.md)).
+- **Honest state, within limits.** Every agent state is derived from bookkeeping the agents cannot
+  write, so the office shows *detected activity* (a live lease), not a self-report. A valid lease is
+  evidence of activity, not proof of useful progress ([ADR-2](docs/adr/decisions.md)).
 - **Read-mostly by design.** The bridge opens every store read-only; the only writes are the few a
   human explicitly triggers ([ADR-5](docs/adr/decisions.md)).
 
 ## Demo
 
-A short screen recording of a full workflow: Frank gives a task, the Orchestrator routes
-it, the agents change state, a reviewer checks the result, a human approves it, and the
-finished result appears.
+The recording below shows an interactive walkthrough through Agent HQ in its built-in
+**simulation mode**. In production, the same surfaces are synchronized with the actual states of
+the Hermes agent fleet.
 
 ![Agent HQ demo](assets/agent-hq-demo.gif)
 

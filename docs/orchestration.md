@@ -17,9 +17,10 @@ history. The statuses the office renders are the real dispatcher statuses:
 Across the live system on the case-study date: **64 tasks, 136 task runs, 18,104 task events, 131
 comments**, on **1 board**, with **8 distinct assignees**.
 
-## The six-step workflow the demo shows
+## The six-step workflow the office models
 
-This is the workflow the demo recording walks through end to end:
+This is the operating model the office is built around. (The published recording shows the office
+in its built-in simulation mode, so it illustrates the surfaces rather than a live run.)
 
 1. **A human gives a task.** Frank types it into the office, or clicks a desk and uses "order to
    &lt;agent&gt;". Either way it becomes a real task.
@@ -33,8 +34,8 @@ This is the workflow the demo recording walks through end to end:
 5. **A human releases.** The task passes a human release gate before the result counts as done.
 6. **The finished result is presented.** The task lands in *done*; the office reflects it.
 
-The point of the demo is that steps 2 to 4 are not narrated over a mock: they are visible as real
-status changes driven by the runtime, and step 5 is a real gate.
+In production, steps 2 to 4 are not narrated over a mock: they are visible as real status changes
+driven by the runtime, and step 5 is a real gate.
 
 ## How a task is created from the office
 

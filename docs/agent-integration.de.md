@@ -50,9 +50,10 @@ bestehende Runtime des Agenten an:
 
 Der schwierige Teil eines Multi-Agenten-Systems ist nicht, einen Agenten klug zu machen; es ist,
 viele Agenten rechenschaftsfähig zu halten. Die Bindung an echte Profile bedeutet: Die Konsole
-kann keinen grünen Agenten zeigen, der in Wahrheit feststeckt, weil "grün" aus einem echten
-Turn-Lease berechnet wird, nicht vom Agenten gesetzt. Ein Agent kann nicht *behaupten* zu
-arbeiten; der Lease existiert oder er existiert nicht.
+zeigt *erkannte Aktivität* - einen echten Turn-Lease - statt der Selbstauskunft eines Agenten. Ein
+Agent kann nicht *behaupten* zu arbeiten; der Lease existiert oder er existiert nicht. Die ehrliche
+Grenze: Ein noch gültiger Lease belegt, dass ein Turn läuft, nicht dass sinnvoller Fortschritt
+entsteht - das Büro ist eine wahrheitsgetreue Aktivitätsansicht, keine Fortschrittsgarantie.
 
 ## Personas und Routing
 

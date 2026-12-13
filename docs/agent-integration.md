@@ -48,9 +48,11 @@ runtime in three ways:
 ## Why this matters
 
 The hard part of a multi-agent system is not making one agent smart; it is keeping many agents
-accountable. Binding the console to real profiles means the console cannot show a green agent
-that is actually stuck, because "green" is computed from a real turn lease, not set by the agent.
-An agent cannot *claim* to be working; the lease either exists or it does not.
+accountable. Binding the console to real profiles means the console shows *detected activity* - a
+real turn lease - rather than an agent's self-report. An agent cannot *claim* to be working; the
+lease either exists or it does not. The honest limit: a still-valid lease proves a turn is running,
+not that it is making useful progress, so the office is a truthful activity view, not a progress
+guarantee.
 
 ## Personas and routing
 

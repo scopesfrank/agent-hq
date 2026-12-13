@@ -15,20 +15,22 @@ menschliche Aufsicht in einem Bild.
 
 ## Highlights
 
-- **Ein lebender Spiegel, keine Demo-Show.** Die Szene rendert den Zustand einer echten, laufenden
-  Multi-Agenten-Flotte - Sessions, Aufgaben-Board, geplante Jobs - nur lesend aus der Runtime.
+- **Im Produktivbetrieb eine Live-Ansicht, kein Mock.** Die Szene rendert den Zustand einer echten,
+  laufenden Multi-Agenten-Flotte - Sessions, Aufgaben-Board, geplante Jobs - nur lesend aus der Runtime.
 - **Räumliche Aufsicht.** Ein 3D-Büro im Browser: durch den Raum laufen, jeder Agent an seinem
   Schreibtisch, sein Monitor zeigt die letzten Zeilen seiner echten Session.
-- **Ehrlicher Zustand.** Jeder Agentenstatus wird aus Buchhaltung abgeleitet, die die Agenten nicht
-  schreiben können - ein feststeckender Agent kann nicht beschäftigt wirken ([ADR-2](docs/adr/decisions.de.md)).
+- **Ehrlicher Zustand, mit Grenzen.** Jeder Agentenstatus wird aus Buchhaltung abgeleitet, die die
+  Agenten nicht schreiben können - das Büro zeigt *erkannte Aktivität* (einen gültigen Lease), keine
+  Selbstauskunft. Ein gültiger Lease belegt Aktivität, nicht zwingend sinnvollen Fortschritt
+  ([ADR-2](docs/adr/decisions.de.md)).
 - **Read-mostly by Design.** Die Bridge öffnet jeden Store nur lesend; die einzigen Schreibvorgänge
   sind die wenigen, die ein Mensch explizit auslöst ([ADR-5](docs/adr/decisions.de.md)).
 
 ## Demo
 
-Eine kurze Bildschirmaufnahme eines vollständigen Ablaufs: Frank erteilt eine Aufgabe, der
-Orchestrator verteilt sie, die Agenten wechseln ihren Status, ein Reviewer prüft das Ergebnis,
-ein Mensch gibt frei, das fertige Ergebnis erscheint.
+Die folgende Aufnahme zeigt einen interaktiven Rundgang durch Agent HQ im integrierten
+**Simulationsmodus**. Im produktiven Betrieb wird dieselbe Oberfläche mit den tatsächlichen
+Zuständen der Hermes-Agentenflotte synchronisiert.
 
 ![Agent HQ Demo](assets/agent-hq-demo.gif)
 

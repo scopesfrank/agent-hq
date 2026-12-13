@@ -30,8 +30,10 @@ schwer fälschbaren Aufzeichnung ab: der Buchhaltung der Runtime selbst.
 | **Hintergrund-Aufgaben** | Async-Delegationen, Cron-Läufe, Hintergrund-Terminals, laufende Board-Tasks | vier unabhängige Runtime-Aufzeichnungen |
 
 Die Schlüsseleigenschaft: Ein Agent kann sein eigenes Badge nicht setzen. Das Badge wird von der
-Bridge aus Aufzeichnungen berechnet, die der Agent nicht kontrolliert. Steht ein Agent still,
-läuft sein Lease ab und das Büro zeigt ihn als frei, nicht als arbeitend.
+Bridge aus Aufzeichnungen berechnet, die der Agent nicht kontrolliert, spiegelt also *erkannte
+Aktivität*. Die ehrliche Grenze: Ein gültiger Lease heißt, dass ein Turn läuft, nicht dass
+Fortschritt entsteht - ein Turn kann einen Lease halten und trotzdem wenig produzieren. Steht ein
+Agent still und läuft sein Lease ab, zeigt das Büro ihn als frei, nicht als arbeitend.
 
 ## Die Synchronisationsschleife
 
