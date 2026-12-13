@@ -52,16 +52,17 @@ Neustarts überleben muss.
 Statuswechsel wird nach einem Poll sichtbar) und redundante Lesevorgänge. Das wird überdacht, wenn
 die Flotte wächst oder das Poll-Intervall sichtbar stört. Ein Trade-off, kein endgültiges Urteil.
 
-## ADR-5 - Lesende Bridge, zwei explizite Schreibvorgänge
+## ADR-5 - Lesende Bridge, einige explizite Schreibvorgänge
 
 **Kontext.** Eine Konsole, die in den Agentenzustand schreiben kann, kann den Agentenzustand
 beschädigen.
 
-**Entscheidung.** Die Bridge öffnet jeden Store lesend. Die einzigen zwei Schreibvorgänge sind eine
-neue Aufgabe und die eigene Gedächtnisdatei des Büro-Chats.
+**Entscheidung.** Die Bridge öffnet jeden Runtime-Store lesend. Ihre Schreibvorgänge sind eine
+kleine, explizite Menge, die ein Mensch auslöst: eine neue Aufgabe, eine Statusänderung, eine
+Brainstorming-Ergebnisdatei und das eigene Gedächtnis des Büro-Chats.
 
-**Konsequenz.** Ein Bug im Frontend kann die Flotte nicht beschädigen. Der Wirkungsradius des
-beobachtenden Systems sind zwei wohldefinierte Operationen.
+**Konsequenz.** Ein Bug im Frontend kann den Agentenzustand der Flotte nicht beschädigen. Der
+Wirkungsradius des beobachtenden Systems ist eine Handvoll wohldefinierter Operationen.
 
 ## ADR-6 - Frontend-Assets eingebunden, kein CDN
 

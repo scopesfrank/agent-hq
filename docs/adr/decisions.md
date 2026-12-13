@@ -49,15 +49,16 @@ second stateful service and a reconnection problem to a system that must survive
 is visible after one poll) and redundant reads. This is revisited if the fleet grows or the poll
 interval becomes a visible problem. It is a trade-off, not a permanent verdict.
 
-## ADR-5 - Read-only bridge, two explicit writes
+## ADR-5 - Read-only bridge, a few explicit writes
 
 **Context.** A console that can write to agent state can corrupt agent state.
 
-**Decision.** The bridge opens every store read-only. The only two writes are a new task and the
-office chat's own memory file.
+**Decision.** The bridge opens every runtime store read-only. Its writes are a small, explicit set a
+human triggers: a new task, a task status change, a brainstorm result file, and the office chat's own
+memory.
 
-**Consequence.** A bug in the front-end cannot damage the fleet. The blast radius of the observing
-system is two well-understood operations.
+**Consequence.** A bug in the front-end cannot damage the fleet's agent state. The blast radius of the
+observing system is a handful of well-understood operations.
 
 ## ADR-6 - Vendored front-end assets, no CDN
 

@@ -10,18 +10,20 @@ gebaut.
 
 ## Die vier Kontrollpunkte
 
-1. **Standardmäßig lesend.** Die Bridge öffnet jeden Runtime-Store lesend. Die einzigen
-   Schreibvorgänge sind eine neue Aufgabe und das eigene Gedächtnis des Büro-Chats. Ein
-   kompromittiertes oder fehlerhaftes Frontend kann den Agentenzustand nicht umschreiben.
+1. **Standardmäßig lesend.** Die Bridge öffnet jeden Runtime-Store lesend. Ihre Schreibvorgänge sind
+   eine kleine, explizite Menge, die ein Mensch auslöst: eine Aufgabe anlegen, den Status einer
+   Aufgabe ändern (freigeben / archivieren), ein Brainstorming-Ergebnis schreiben und das eigene
+   Gedächtnis des Büro-Chats. Ein kompromittiertes oder fehlerhaftes Frontend kann den Agentenzustand
+   nicht umschreiben.
 2. **Menschliches Freigabe-Gate.** Arbeit ist nicht "erledigt", bis ein Mensch es sagt. Das Büro
    kann erledigt *zeigen*; es kann erledigt nicht *erklären*. Das spiegelt das Fail-Closed-
    Release-Gate des weiteren Systems: Ist das Gate nicht erfüllt, erfolgt keine Freigabe.
 3. **Keine Modell- oder Provider-Wechsel aus der Konsole.** Es gibt keinen Codepfad in Agent HQ,
    der Modell, Provider oder Rechte eines Agenten ändert. Das sind Betreiber-Änderungen, außerhalb
    der Konsole vorgenommen. Die Konsole beobachtet und bittet; sie rekonfiguriert nicht.
-4. **Explizite Aktionen mit einem Zweck.** Die einzigen Mutationen sind: eine Aufgabe anlegen,
-   zuweisen, freigeben. Jede ist eine einzelne, benannte, menschlich ausgelöste Aktion. Es gibt
-   keinen "irgendwas ausführen"-Knopf.
+4. **Explizite Aktionen mit einem Zweck.** Jede Mutation ist eine einzelne, benannte, menschlich
+   ausgelöste Aktion: Aufgabe anlegen, zuweisen bzw. delegieren, Folgeticket öffnen, Status ändern,
+   Chat-Turn senden oder Brainstorming starten. Es gibt keinen "irgendwas ausführen"-Knopf.
 
 ## Fail-Closed, nicht Fail-Open
 

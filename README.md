@@ -21,8 +21,8 @@ combining real-time agent states, task orchestration, scheduled automation and h
   showing the last lines of its real session.
 - **Honest state.** Every agent state is derived from bookkeeping the agents cannot write, so a
   stuck agent cannot look busy ([ADR-2](docs/adr/decisions.md)).
-- **Read-mostly by design.** The bridge opens every store read-only; the only writes are the two a
-  human triggers ([ADR-5](docs/adr/decisions.md)).
+- **Read-mostly by design.** The bridge opens every store read-only; the only writes are the few a
+  human explicitly triggers ([ADR-5](docs/adr/decisions.md)).
 
 ## Demo
 
@@ -78,7 +78,7 @@ scheduled jobs, task boards) owns the truth. A **bridge** layer (a single zero-d
 Node process) reads that truth read-only and exposes it over a small HTTP API. A **presentation**
 layer (Three.js in the browser) polls the API and renders it. There is no write path from the
 scene into the runtime except through the same gates a human would use: create a task, assign
-it, release it.
+or delegate it, move its status, or run a brainstorm.
 
 ## Measured scope
 
@@ -109,9 +109,11 @@ and anonymized. No raw records, paths or session content are published. See
   a deliberate trade-off (see [ADR-4](docs/adr/decisions.md)), not a finished decision.
 - **Per-agent voice is deferred.** Text-to-speech per agent needs the matching local audio
   hardware and voices; it is stubbed, not shipped.
-- **The scene is a mirror, not a control plane.** The only actions it performs are the ones a
-  human explicitly triggers (create task, assign, release). It never changes an agent's model,
-  provider or permissions.
+- **A bounded control surface, not a full control plane.** The scene performs only a small set of
+  actions, each explicitly triggered by a human: create a task, assign or delegate it, open a
+  follow-up ticket, move a task's status (release / archive), send a chat turn to an agent, or run a
+  brainstorm. It never changes an agent's model, provider or permissions, and it never marks work
+  done on its own.
 
 ## Reproducing the numbers
 

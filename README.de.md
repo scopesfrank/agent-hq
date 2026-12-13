@@ -22,7 +22,7 @@ menschliche Aufsicht in einem Bild.
 - **Ehrlicher Zustand.** Jeder Agentenstatus wird aus Buchhaltung abgeleitet, die die Agenten nicht
   schreiben können - ein feststeckender Agent kann nicht beschäftigt wirken ([ADR-2](docs/adr/decisions.de.md)).
 - **Read-mostly by Design.** Die Bridge öffnet jeden Store nur lesend; die einzigen Schreibvorgänge
-  sind die zwei, die ein Mensch auslöst ([ADR-5](docs/adr/decisions.de.md)).
+  sind die wenigen, die ein Mensch explizit auslöst ([ADR-5](docs/adr/decisions.de.md)).
 
 ## Demo
 
@@ -79,7 +79,8 @@ geplante Jobs, Aufgaben-Boards) besitzt die Wahrheit. Eine **Bridge**-Schicht (e
 Node-Prozess ohne Abhängigkeiten) liest diese Wahrheit nur lesend und stellt sie über eine
 kleine HTTP-API bereit. Eine **Präsentations**-Schicht (Three.js im Browser) pollt die API und
 rendert sie. Es gibt keinen Schreibpfad von der Szene in die Runtime, außer über dieselben Gates,
-die auch ein Mensch benutzt: Aufgabe anlegen, zuweisen, freigeben.
+die auch ein Mensch benutzt: Aufgabe anlegen, zuweisen bzw. delegieren, Status ändern oder ein
+Brainstorming starten.
 
 ## Gemessener Umfang
 
@@ -111,9 +112,11 @@ Methode steht in [Betriebskennzahlen](docs/operations-metrics.de.md).
   abgeschlossene Entscheidung.
 - **Stimmen pro Agent zurückgestellt.** Text-to-Speech pro Agent braucht die passende lokale
   Audio-Hardware und Stimmen; es ist vorbereitet, nicht ausgeliefert.
-- **Die Szene ist ein Spiegel, keine Steuerzentrale.** Die einzigen Aktionen, die sie ausführt,
-  sind die, die ein Mensch explizit auslöst (Aufgabe anlegen, zuweisen, freigeben). Sie ändert
-  nie das Modell, den Provider oder die Rechte eines Agenten.
+- **Eine begrenzte Steuerfläche, keine vollständige Steuerzentrale.** Die Szene führt nur eine kleine
+  Menge von Aktionen aus, jede explizit von einem Menschen ausgelöst: Aufgabe anlegen, zuweisen bzw.
+  delegieren, ein Folgeticket öffnen, den Status einer Aufgabe ändern (freigeben / archivieren), einen
+  Chat-Turn an einen Agenten senden oder ein Brainstorming starten. Sie ändert nie das Modell, den
+  Provider oder die Rechte eines Agenten und markiert nie Arbeit von selbst als erledigt.
 
 ## Zahlen nachvollziehen
 

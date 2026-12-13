@@ -36,6 +36,7 @@ The bridge is a single Node process with **zero third-party dependencies** (`nod
 | `/api/chat` | POST | proxies a chat turn to the agent's model (key stays server-side) |
 | `/api/crons` | GET | scheduled jobs and their next run |
 | `/api/kanban` | GET / POST | reads the aggregated board; creates a new task |
+| `/api/kanban/move` | POST | changes a task's status (release / archive) |
 | `/api/thoughts` | GET | per-agent thoughts and the last session lines (rendered on the Thought Board) |
 | `/api/briefing` | GET | open/blocked tasks plus the next three cron runs |
 | `/api/brainstorm` | POST | fans a topic to the fleet, writes the result to disk |
@@ -44,9 +45,10 @@ The bridge is a single Node process with **zero third-party dependencies** (`nod
 
 Two design rules hold the bridge together:
 
-1. **Read-only by default.** Every store is opened `{ readOnly: true }`. The only writes are the
-   two that a human explicitly triggers: a new task (`POST /api/kanban`) and the office chat's
-   own memory file.
+1. **Read-mostly by default.** Every runtime store is opened `{ readOnly: true }`. The bridge's
+   writes are a small set a human explicitly triggers: create a task (`POST /api/kanban`), move a
+   task's status (`POST /api/kanban/move`), run a brainstorm (`POST /api/brainstorm`, result written
+   to disk) and the office chat's own memory file.
 2. **No secret crosses the boundary.** The model API key is resolved server-side (from the
    environment or a profile `.env`) and never leaves the process. The browser never sees it.
 
@@ -79,5 +81,5 @@ reported by the console.
 
 `state.db / kanban.db / jobs.json  ->  bridge (read-only SQL + JSON)  ->  HTTP API  ->  Three.js scene`
 
-The reverse direction is exactly two arrows: `human action -> POST /api/kanban -> task in the
-runtime`.
+The reverse direction is a few explicit arrows: `human action -> POST /api/kanban (create) /
+/api/kanban/move (status) / POST /api/brainstorm -> the runtime`.

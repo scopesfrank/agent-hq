@@ -37,6 +37,7 @@ HTTP-API bereit:
 | `/api/chat` | POST | proxy't einen Chat-Turn zum Modell des Agenten (Key bleibt serverseitig) |
 | `/api/crons` | GET | geplante Jobs und ihr nächster Lauf |
 | `/api/kanban` | GET / POST | liest das aggregierte Board; legt eine neue Aufgabe an |
+| `/api/kanban/move` | POST | ändert den Status einer Aufgabe (freigeben / archivieren) |
 | `/api/thoughts` | GET | Gedanken je Agent und die letzten Session-Zeilen (dargestellt auf dem Thought Board) |
 | `/api/briefing` | GET | offene/blockierte Aufgaben plus die nächsten drei Cron-Läufe |
 | `/api/brainstorm` | POST | verteilt ein Thema an die Flotte, schreibt das Ergebnis auf Platte |
@@ -45,9 +46,11 @@ HTTP-API bereit:
 
 Zwei Designregeln halten die Bridge zusammen:
 
-1. **Standardmäßig lesend.** Jeder Store wird `{ readOnly: true }` geöffnet. Die einzigen
-   Schreibvorgänge sind die zwei, die ein Mensch explizit auslöst: eine neue Aufgabe
-   (`POST /api/kanban`) und die eigene Gedächtnisdatei des Büro-Chats.
+1. **Standardmäßig lesend.** Jeder Runtime-Store wird `{ readOnly: true }` geöffnet. Die
+   Schreibvorgänge der Bridge sind eine kleine Menge, die ein Mensch explizit auslöst: eine Aufgabe
+   anlegen (`POST /api/kanban`), den Status einer Aufgabe ändern (`POST /api/kanban/move`), ein
+   Brainstorming starten (`POST /api/brainstorm`, Ergebnis auf Platte) und die eigene
+   Gedächtnisdatei des Büro-Chats.
 2. **Kein Secret über die Grenze.** Der Modell-API-Key wird serverseitig aufgelöst (aus der
    Umgebung oder einem Profil-`.env`) und verlässt den Prozess nie. Der Browser sieht ihn nie.
 
@@ -81,5 +84,5 @@ Runtime gelesen, nicht von der Konsole gemeldet.
 
 `state.db / kanban.db / jobs.json  ->  Bridge (lesendes SQL + JSON)  ->  HTTP-API  ->  Three.js-Szene`
 
-Die Gegenrichtung sind exakt zwei Pfeile: `menschliche Aktion -> POST /api/kanban -> Aufgabe in
-der Runtime`.
+Die Gegenrichtung sind einige explizite Pfeile: `menschliche Aktion -> POST /api/kanban (anlegen) /
+/api/kanban/move (Status) / POST /api/brainstorm -> die Runtime`.

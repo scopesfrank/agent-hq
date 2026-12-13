@@ -5,6 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+- Corrected the "control plane" framing: the scene is a **bounded control surface** (create / assign / delegate tasks, follow-up tickets, status moves, chat turns, brainstorm), not a pure mirror. The bridge's write set is now described as a small explicit set (create task, status move, brainstorm result, office memory) instead of "two writes". Applied in README, governance, architecture and ADR-5 (EN/DE).
+
 ### Changed
 - Measured scope refreshed to the **2026-12-13** snapshot: 10 agents with a desk, 64 tasks, 136 task runs, 18,104 task events, 1,407 sessions, 129,092 messages, 12 scheduled jobs, 402 executions, 5,993 first-party lines of code.
 - Consolidated the task-board model to a **single global board** (was: a global board plus per-project boards); `docs/adr/decisions.md` ADR-7 updated, and the code-size / status-distribution tables follow the one-board read.

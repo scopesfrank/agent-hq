@@ -9,17 +9,19 @@ if the system cannot quietly do the wrong thing. Agent HQ is built around that c
 
 ## The four control points
 
-1. **Read-only by default.** The bridge opens every runtime store read-only. The only writes are a
-   new task and the office chat's own memory. A compromised or buggy front-end cannot rewrite agent
-   state.
+1. **Read-mostly by default.** The bridge opens every runtime store read-only. Its writes are a
+   small, explicit set a human triggers: create a task, change a task's status (release / archive),
+   write a brainstorm result, and the office chat's own memory. A compromised or buggy front-end
+   cannot rewrite agent state.
 2. **Human release gate.** Work is not "done" until a human says so. The office can *show* done; it
    cannot *declare* done. This mirrors the fail-closed release gate used across the wider system: if
    the gate is not satisfied, the release does not happen.
 3. **No model or provider changes from the console.** There is no code path in Agent HQ that
    changes an agent's model, provider or permissions. Those are operator-only changes, made outside
    the console. The console observes and requests; it does not reconfigure.
-4. **Explicit, single-purpose actions.** The only mutations are: create a task, assign it, release
-   it. Each is a single, named, human-triggered action. There is no "run anything" button.
+4. **Explicit, single-purpose actions.** Every mutation is a single, named, human-triggered action:
+   create a task, assign or delegate it, open a follow-up ticket, move a task's status, send a chat
+   turn, or run a brainstorm. There is no "run anything" button.
 
 ## Fail-closed, not fail-open
 
