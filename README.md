@@ -37,7 +37,7 @@ agent runtime.
 - An agent who **thinks** has a row of dots over its head.
 - The **Kanban board** on the wall is the live task board; new cards you type in land in the
   real dispatcher queue.
-- The **thought console** shows what the fleet is doing right now and in the background
+- The **Thought Board** shows what the fleet is doing right now and in the background
   (sub-agents, cron runs, background terminals, running tasks).
 - A **server rack** blinks faster when an agent is actually working.
 

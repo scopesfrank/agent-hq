@@ -36,7 +36,7 @@ The bridge is a single Node process with **zero third-party dependencies** (`nod
 | `/api/chat` | POST | proxies a chat turn to the agent's model (key stays server-side) |
 | `/api/crons` | GET | scheduled jobs and their next run |
 | `/api/kanban` | GET / POST | reads the aggregated board; creates a new task |
-| `/api/thoughts` | GET | per-agent thoughts and the last session lines |
+| `/api/thoughts` | GET | per-agent thoughts and the last session lines (rendered on the Thought Board) |
 | `/api/briefing` | GET | open/blocked tasks plus the next three cron runs |
 | `/api/brainstorm` | POST | fans a topic to the fleet, writes the result to disk |
 | `/api/office-memory` | GET | the office chat's persisted memory |

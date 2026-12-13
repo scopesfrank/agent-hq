@@ -61,7 +61,7 @@ Aufsicht in Agent HQ ist ein Blick, keine Untersuchung:
 
 - Durch den Raum gehen und sehen, wer arbeitet, denkt, frei oder blockiert ist.
 - Das Board lesen: was offen, blockiert oder beim Menschen wartend ist.
-- Die Gedanken-Console lesen: Hintergrund-Arbeit (Subagenten, Cron-Läufe, laufende Aufgaben).
+- Das Thought Board lesen: Hintergrund-Arbeit (Subagenten, Cron-Läufe, laufende Aufgaben).
 - Einen Session-Monitor öffnen und genau sehen, was ein Agent gerade produziert.
 
 Das Designziel: Der für die Flotte verantwortliche Mensch kann "ist irgendetwas falsch?" in

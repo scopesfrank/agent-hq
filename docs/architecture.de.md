@@ -37,7 +37,7 @@ HTTP-API bereit:
 | `/api/chat` | POST | proxy't einen Chat-Turn zum Modell des Agenten (Key bleibt serverseitig) |
 | `/api/crons` | GET | geplante Jobs und ihr nächster Lauf |
 | `/api/kanban` | GET / POST | liest das aggregierte Board; legt eine neue Aufgabe an |
-| `/api/thoughts` | GET | Gedanken je Agent und die letzten Session-Zeilen |
+| `/api/thoughts` | GET | Gedanken je Agent und die letzten Session-Zeilen (dargestellt auf dem Thought Board) |
 | `/api/briefing` | GET | offene/blockierte Aufgaben plus die nächsten drei Cron-Läufe |
 | `/api/brainstorm` | POST | verteilt ein Thema an die Flotte, schreibt das Ergebnis auf Platte |
 | `/api/office-memory` | GET | das persistierte Gedächtnis des Büro-Chats |

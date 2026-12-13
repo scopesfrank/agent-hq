@@ -57,7 +57,7 @@ Oversight in Agent HQ is a glance, not an investigation:
 
 - Walk the room and see who is working, thinking, free or blocked.
 - Read the board for what is open, blocked or waiting on a human.
-- Read the thought console for background work (sub-agents, cron runs, running tasks).
+- Read the Thought Board for background work (sub-agents, cron runs, running tasks).
 - Open a session monitor to see exactly what an agent is producing right now.
 
 The design goal is that the human responsible for the fleet can answer "is anything wrong?" in

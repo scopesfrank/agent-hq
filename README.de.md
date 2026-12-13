@@ -38,7 +38,7 @@ Zustand wird aus der laufenden Agenten-Runtime gelesen.
 - Ein Agent, der **nachdenkt**, hat eine Reihe Punkte über dem Kopf.
 - Das **Kanban-Board** an der Wand ist das echte Aufgaben-Board; neue Karten, die man eintippt,
   landen in der echten Dispatcher-Queue.
-- Die **Gedanken-Console** zeigt, was die Flotte gerade und im Hintergrund tut (Subagenten,
+- Das **Thought Board** zeigt, was die Flotte gerade und im Hintergrund tut (Subagenten,
   Cron-Läufe, Hintergrund-Terminals, laufende Aufgaben).
 - Ein **Server-Rack** blinkt schneller, wenn ein Agent wirklich arbeitet.
 
