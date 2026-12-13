@@ -9,14 +9,13 @@ Eingangsfläche; die Runtime übernimmt das Verteilen.
 
 ## Der Aufgaben-Lebenszyklus
 
-Aufgaben liegen auf einem von mehreren Boards (ein globales Board plus Boards pro Projekt). Eine
-Aufgabe hat Titel, Zuständigen, Status und eine Ereignishistorie. Die im Büro gerenderten Status
-sind die echten Dispatcher-Status:
+Aufgaben liegen auf einem einzigen globalen Board. Eine Aufgabe hat Titel, Zuständigen, Status und
+eine Ereignishistorie. Die im Büro gerenderten Status sind die echten Dispatcher-Status:
 
 `triage -> to do -> ready -> läuft -> blockiert / review -> erledigt -> archiv`
 
-Über das laufende System am Tag der Fallstudie: **63 Aufgaben, 138 Task-Runs, 18.141 Task-Events,
-130 Kommentare**, verteilt auf **6 Boards** und **8 verschiedene Zuständige**.
+Über das laufende System am Tag der Fallstudie: **64 Aufgaben, 136 Task-Runs, 18.104 Task-Events,
+131 Kommentare**, auf **1 Board**, mit **8 verschiedenen Zuständigen**.
 
 ## Der Sechs-Schritt-Ablauf, den die Demo zeigt
 
@@ -64,8 +63,8 @@ Ein Klick löst die Aktion aus; ein Ziehen dreht die Kamera. Beides stört sich 
 
 ## Geplante Automatisierung
 
-Nicht alle Arbeit wird von einem Menschen ausgelöst. **7 geplante Jobs** laufen nach eigenen
-Zeitplänen (**395 Ausführungen** erfasst, davon **356 abgeschlossen**). Das Büro zeigt sie auf dem
+Nicht alle Arbeit wird von einem Menschen ausgelöst. **12 geplante Jobs** laufen nach eigenen
+Zeitplänen (**402 Ausführungen** erfasst, davon **363 abgeschlossen**). Das Büro zeigt sie auf dem
 Whiteboard und im Tagesbriefing (offene/blockierte Aufgaben plus die nächsten drei Läufe), sodass
 geplante Arbeit neben menschlich ausgelöster sichtbar ist statt in einem Log verborgen.
 

@@ -19,10 +19,11 @@ A short screen recording of a full workflow: Frank gives a task, the Orchestrato
 it, the agents change state, a reviewer checks the result, a human approves it, and the
 finished result appears.
 
-![Agent HQ demo](assets/hq-office.png)
+![Agent HQ demo](assets/agent-hq-demo.gif)
 
-`assets/agent-hq-demo.mp4` (screen capture, ~60 s). Boards that would show personal notes,
-local file paths or internal process commands are redacted before publication.
+▶ **[Full recording - MP4, ~57 s, ~6 MB](assets/agent-hq-demo.mp4)**. The GIF above is a short
+inline preview; the MP4 is the full screen capture. Boards that would show personal notes, local
+file paths or internal process commands are reviewed before publication.
 
 ## The idea in one minute
 
@@ -76,17 +77,17 @@ and anonymized. No raw records, paths or session content are published. See
 
 | Metric | Value |
 |---|---|
-| Agents in the fleet | 7 |
+| Agents in the fleet (with a desk) | 10 |
 | Agent profiles with their own runtime state | 10 |
-| Task boards aggregated | 6 |
-| Tasks recorded across all boards | 63 |
-| Task runs | 138 |
-| Task events | 18,141 |
-| Agent sessions recorded | 1,339 |
-| Messages exchanged | 120,290 |
-| Scheduled jobs | 7 |
-| Scheduled executions | 395 |
-| First-party lines of code | 3,694 |
+| Task boards aggregated | 1 |
+| Tasks recorded | 64 |
+| Task runs | 136 |
+| Task events | 18,104 |
+| Agent sessions recorded | 1,407 |
+| Messages exchanged | 129,092 |
+| Scheduled jobs | 12 |
+| Scheduled executions | 402 |
+| First-party lines of code | 5,993 |
 
 ## Limits and open work
 

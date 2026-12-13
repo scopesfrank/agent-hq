@@ -15,7 +15,7 @@ Agent HQ observes. Its state lives in local stores:
 | Store | What it holds |
 |---|---|
 | `state.db` (one per profile) | sessions, messages, turn leases, async delegations |
-| `kanban.db` + per-board `kanban/boards/<slug>/kanban.db` | tasks, task runs, task events, comments |
+| `kanban.db` (a single global board) | tasks, task runs, task events, comments |
 | `cron/jobs.json` | scheduled jobs, their schedules and prompts |
 | `cron/executions.db` | execution history and incidents |
 | `processes.json` | background terminals |

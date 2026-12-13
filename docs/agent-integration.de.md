@@ -14,18 +14,20 @@ definiert Name, Rolle, Modell, Farbe, Schreibtischposition, Persona und - entsch
 
 | Agent | Rolle | Modellfamilie | Profil |
 |---|---|---|---|
-| Orchestrator | Routing & Koordination | DeepSeek Flash | default |
-| GPT | Texte & Lektorat | GPT-Klasse | gpt |
-| Frank Scopes | Video & Audio | DeepSeek Flash | frankscopes |
-| Compliance Nerd | Prüfung & Regeln | DeepSeek Flash | compliance-nerd |
-| Debuggy | Debug & Analyse | GLM Flash | debuggy |
+| Oktopus | Routing & Koordination | DeepSeek Flash | default |
+| Ask GPT | Texte & Zweitmeinung | GPT-Klasse | gpt |
+| Socialmedia | Video & Audio | DeepSeek Flash | frankscopes |
+| Compliance | Prüfung & Regeln | DeepSeek Flash | compliance-nerd |
+| Blender Pro | 3D & Blender | DeepSeek Flash | blender-nerd |
+| WhatsApp Anrufe | WhatsApp-Anrufe | DeepSeek Flash | wacall |
+| Debuggy (GLM) | Debug & Analyse | GLM Flash | debuggy |
 | Senior Fullstack | Entwicklung | DeepSeek Flash | seniorfullstack |
-| UI/UX Genius | Design | DeepSeek Flash | ui-ux-genius |
+| Ui/Ux Pro | Design & UX | DeepSeek Flash | ui-ux-genius |
+| Reviewer | Lektorat & Review | DeepSeek Flash | reviewer |
 
-Sieben Agenten erscheinen im Büro. Die Runtime trägt zusätzlich Profile mit eigenem Zustand, aber
-ohne Schreibtisch (etwa ein Reviewer und ein Call-Profil): **10 Profile mit eigenem
-Runtime-Zustand** insgesamt. Das Büro zeigt die sieben mit physischem Platz; die Kennzahlen zählen
-alle zehn.
+Zehn Agenten erscheinen im Büro, jeder mit eigenem Schreibtisch. Die Runtime trägt zehn Profile mit
+eigenem Zustand; die Kennzahlen zählen dementsprechend zehn. Die Namen oben sind die vom Betreiber
+vergebenen Anzeigenamen; das Büro bildet jeden auf ein echtes Runtime-Profil ab.
 
 ![Agenten an ihren Schreibtischen](../assets/hq-agents.png)
 

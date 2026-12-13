@@ -38,7 +38,7 @@ Build-Schritt, Versionsdrift), ist eine Bürde.
 nutzt. Keine Fremdabhängigkeiten, kein Build-Schritt.
 
 **Konsequenz.** Nichts zu installieren, nichts zu driften, nichts für CVEs. Sie läuft, solange Node
-läuft. Der Preis ist etwas mehr handgeschriebener Code (605 Zeilen) statt eines Frameworks.
+läuft. Der Preis ist etwas mehr handgeschriebener Code (783 Zeilen) statt eines Frameworks.
 
 ## ADR-4 - Polling statt Event-Bus
 
@@ -74,16 +74,20 @@ ausgeliefert.
 **Konsequenz.** Das Büro läuft offline und leakt nichts an ein CDN. Der Preis ist ein größeres Repo
 und manuelle Updates der eingebundenen Bibliothek.
 
-## ADR-7 - Alle Boards in einer Sicht aggregieren
+## ADR-7 - Ein globales Board, als eine Sicht gelesen
 
-**Kontext.** Arbeit ist über ein globales Board und Boards pro Projekt verteilt. Eine
-Einzelboard-Sicht verbirgt echte Arbeit.
+**Kontext.** Arbeit lag früher auf einem globalen Board plus Boards pro Projekt. Eine Sicht, die nur
+eines zeigte, verbarg echte Arbeit; eine Sicht, die alles zusammenführte, war die erste Antwort.
 
-**Entscheidung.** Die Board-Sicht führt das globale Board und alle Projekt-Boards zusammen, taggt
-jede Karte mit ihrem Board-Namen und sortiert je Spalte neueste zuerst.
+**Entscheidung.** Das System wurde auf **ein einziges globales Board** konsolidiert (13.12.2026):
+die Projekt-Boards wurden entfernt, jede Aufgabe liegt jetzt in einer `kanban.db`. Die Board-Sicht
+führt weiterhin alle gefundenen Board-Dateien zusammen, taggt jede Karte mit ihrem Board-Namen und
+sortiert je Spalte neueste zuerst, sodass derselbe Code skaliert, falls wieder mehr Boards
+entstehen.
 
-**Konsequenz.** Der Mensch sieht alle offene Arbeit an einem Ort. Der Preis ist eine Merge-Abfrage
-über mehrere SQLite-Dateien pro Refresh, was in dieser Größe (6 Boards) billig ist.
+**Konsequenz.** Der Mensch sieht alle offene Arbeit an einem Ort, mit einem einfacheren und
+billigeren Lesezugriff (eine SQLite-Datei in dieser Größe). Der Merge-Pfad bleibt eine Fähigkeit,
+keine Abhängigkeit.
 
 ## Die schwierige Stelle, benannt
 

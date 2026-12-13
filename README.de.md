@@ -19,11 +19,12 @@ Eine kurze Bildschirmaufnahme eines vollständigen Ablaufs: Frank erteilt eine A
 Orchestrator verteilt sie, die Agenten wechseln ihren Status, ein Reviewer prüft das Ergebnis,
 ein Mensch gibt frei, das fertige Ergebnis erscheint.
 
-![Agent HQ Demo](assets/hq-office.png)
+![Agent HQ Demo](assets/agent-hq-demo.gif)
 
-`assets/agent-hq-demo.mp4` (Bildschirmaufnahme, ca. 60 s). Tafeln, die persönliche Notizen,
-lokale Dateipfade oder interne Prozessbefehle zeigen würden, werden vor der Veröffentlichung
-unkenntlich gemacht.
+▶ **[Vollständige Aufnahme - MP4, ca. 57 s, ~6 MB](assets/agent-hq-demo.mp4)**. Das GIF oben ist
+eine kurze Inline-Vorschau; das MP4 ist die vollständige Bildschirmaufnahme. Tafeln, die
+persönliche Notizen, lokale Dateipfade oder interne Prozessbefehle zeigen würden, werden vor der
+Veröffentlichung geprüft.
 
 ## Die Idee in einer Minute
 
@@ -77,17 +78,17 @@ Methode steht in [Betriebskennzahlen](docs/operations-metrics.de.md).
 
 | Kennzahl | Wert |
 |---|---|
-| Agenten in der Flotte | 7 |
+| Agenten in der Flotte (mit Schreibtisch) | 10 |
 | Agenten-Profile mit eigenem Runtime-Zustand | 10 |
-| Aggregierte Aufgaben-Boards | 6 |
-| Erfasste Aufgaben über alle Boards | 63 |
-| Aufgaben-Läufe | 138 |
-| Aufgaben-Ereignisse | 18.141 |
-| Erfasste Agenten-Sessions | 1.339 |
-| Ausgetauschte Nachrichten | 120.290 |
-| Geplante Jobs | 7 |
-| Geplante Ausführungen | 395 |
-| Eigenentwickelte Codezeilen | 3.694 |
+| Aggregierte Aufgaben-Boards | 1 |
+| Erfasste Aufgaben | 64 |
+| Aufgaben-Läufe | 136 |
+| Aufgaben-Ereignisse | 18.104 |
+| Erfasste Agenten-Sessions | 1.407 |
+| Ausgetauschte Nachrichten | 129.092 |
+| Geplante Jobs | 12 |
+| Geplante Ausführungen | 402 |
+| Eigenentwickelte Codezeilen | 5.993 |
 
 ## Grenzen und offene Arbeit
 

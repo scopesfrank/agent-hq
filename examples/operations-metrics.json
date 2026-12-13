@@ -1,37 +1,40 @@
 {
-  "snapshot_date": "2026-12-12",
+  "snapshot_date": "2026-12-13",
   "timezone": "Europe/Berlin",
   "source": "read-only aggregate over local runtime stores (see docs/operations-metrics.md)",
   "fleet": {
-    "agents_with_desk": 7,
+    "agents_with_desk": 10,
     "profiles_with_state": 10,
-    "boards_aggregated": 6
+    "boards_aggregated": 1
   },
   "tasks": {
-    "total": 63,
-    "by_status": { "done": 53, "archived": 6, "blocked": 3, "triage": 1 },
+    "total": 64,
+    "by_status": { "archived": 64 },
     "distinct_assignees": 8,
-    "runs": 138,
-    "events": 18141,
-    "comments": 130
+    "runs": 136,
+    "events": 18104,
+    "comments": 131
   },
   "runtime": {
-    "sessions": 1339,
-    "messages": 120290,
+    "sessions": 1407,
+    "messages": 129092,
     "async_delegations": 66
   },
   "scheduled": {
-    "jobs": 7,
-    "executions": 395,
-    "by_status": { "completed": 356, "failed": 28, "missed": 5, "unknown": 5, "cancelled": 1 },
+    "jobs": 12,
+    "executions": 402,
+    "by_status": { "completed": 363, "failed": 28, "missed": 5, "unknown": 5, "cancelled": 1 },
     "incidents": 13
   },
   "code": {
-    "server_mjs": 605,
-    "scene_hq2_js": 2260,
+    "server_mjs": 783,
+    "scene_hq3_js": 3382,
+    "camerapaths2_js": 369,
+    "textures2_js": 429,
+    "lighting2_js": 189,
+    "atmosphere2_js": 152,
     "games_js": 507,
-    "textures_js": 178,
-    "index_html": 144,
-    "first_party_total": 3694
+    "index_html": 182,
+    "first_party_total": 5993
   }
 }

@@ -6,52 +6,55 @@ Every number in this case study is an **aggregate read from the live runtime**, 
 page documents the values, the date, and the exact method so the numbers can be re-derived on any
 machine that runs the fleet.
 
-**Snapshot date:** 2026-12-12 (Europe/Berlin).
+**Snapshot date:** 2026-12-13 (Europe/Berlin).
 
 ## The numbers
 
 | Metric | Value |
 |---|---|
-| Agents in the fleet (with a desk) | 7 |
+| Agents in the fleet (with a desk) | 10 |
 | Agent profiles with their own runtime state | 10 |
-| Task boards aggregated | 6 |
-| Tasks recorded across all boards | 63 |
-| Task runs | 138 |
-| Task events | 18,141 |
-| Task comments | 130 |
+| Task boards aggregated | 1 |
+| Tasks recorded | 64 |
+| Task runs | 136 |
+| Task events | 18,104 |
+| Task comments | 131 |
 | Distinct task assignees | 8 |
-| Agent sessions recorded | 1,339 |
-| Messages exchanged | 120,290 |
+| Agent sessions recorded | 1,407 |
+| Messages exchanged | 129,092 |
 | Async delegations | 66 |
-| Scheduled jobs | 7 |
-| Scheduled executions | 395 |
-| - completed | 356 |
+| Scheduled jobs | 12 |
+| Scheduled executions | 402 |
+| - completed | 363 |
 | - failed | 28 |
 | - missed | 5 |
 | - unknown | 5 |
 | - cancelled | 1 |
 | Cron incidents | 13 |
-| First-party lines of code | 3,694 |
+| First-party lines of code | 5,993 |
 
 ## Task status distribution
 
+The single global board currently holds only archived rows: completed tasks are auto-archived
+after a retention window, so the live columns are empty between active runs.
+
 | Status | Count |
 |---|---|
-| done | 53 |
-| archived | 6 |
-| blocked | 3 |
-| triage | 1 |
+| archived | 64 |
 
 ## Code size
 
 | Component | Lines |
 |---|---|
-| Bridge (`server.mjs`) | 605 |
-| 3D scene (`public/hq2.js`) | 2,260 |
+| Bridge (`server.mjs`) | 783 |
+| 3D scene (`public/hq3.js`) | 3,382 |
+| Camera paths (`public/camerapaths2.js`) | 369 |
+| Textures (`public/textures2.js`) | 429 |
+| Lighting (`public/lighting2.js`) | 189 |
+| Atmosphere (`public/atmosphere2.js`) | 152 |
 | Mini-games (`public/games.js`) | 507 |
-| Textures (`public/textures.js`) | 178 |
-| Shell (`public/index.html`) | 144 |
-| **First-party total** | **3,694** |
+| Shell (`public/index.html`) | 182 |
+| **First-party total** | **5,993** |
 
 Vendored third-party (Three.js and addons) is excluded from the line count above.
 
@@ -62,30 +65,30 @@ opened `{ readOnly: true }`; nothing is modified.
 
 The aggregation spans:
 
-- the global task board plus every per-project board under the kanban boards directory,
+- the single global task board (`kanban.db`),
 - one runtime `state.db` per profile (10 profiles),
 - the scheduled-jobs file and the execution history store.
 
 Representative queries (paths are shown as `$HERMES_HOME` and are never published literally):
 
 ```sql
--- tasks, aggregated over the global board and every project board
+-- tasks, aggregated over the global board
 SELECT status, COUNT(*) FROM tasks GROUP BY status;
-SELECT COUNT(*) FROM tasks;                 -- 63
+SELECT COUNT(*) FROM tasks;                 -- 64
 SELECT COUNT(DISTINCT assignee) FROM tasks; -- 8
 
 -- task history
-SELECT COUNT(*) FROM task_runs;             -- 138
-SELECT COUNT(*) FROM task_events;           -- 18,141
-SELECT COUNT(*) FROM task_comments;         -- 130
+SELECT COUNT(*) FROM task_runs;             -- 136
+SELECT COUNT(*) FROM task_events;           -- 18,104
+SELECT COUNT(*) FROM task_comments;         -- 131
 
 -- per profile state.db, summed over all profiles
-SELECT COUNT(*) FROM sessions;              -- 1,339
-SELECT COUNT(*) FROM messages;              -- 120,290
+SELECT COUNT(*) FROM sessions;              -- 1,407
+SELECT COUNT(*) FROM messages;              -- 129,092
 SELECT COUNT(*) FROM async_delegations;     -- 66
 
 -- scheduled automation
-SELECT COUNT(*) FROM executions;            -- 395
+SELECT COUNT(*) FROM executions;            -- 402
 SELECT status, COUNT(*) FROM executions GROUP BY status;
 SELECT COUNT(*) FROM cron_incidents;        -- 13
 ```

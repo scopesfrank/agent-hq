@@ -27,11 +27,12 @@ Die Bildschirmaufnahme und die Screenshots würden unbearbeitet Flächen zeigen,
 aufgabenspezifischen Text tragen können: den Session-Monitor (letzte Zeilen einer echten Session),
 das Thought Board, die Kanban-Karten und den Chat. Vor jeder Veröffentlichung einer Aufnahme:
 
-1. Jede Tafel, jeder Monitor und jedes Overlay, das persönliche Notizen, lokale Dateipfade oder
-   interne Prozessbefehle zeigt, wird **unkenntlich gemacht** (verdeckt oder verwischt).
-2. Nur Flächen, die **Agenten-Identität und -Status** zeigen (Name, Rolle, Badge, Position), werden
-   unbearbeitet gezeigt.
-3. Die Aufnahme wird Bild für Bild gegen diese Richtlinie geprüft, bevor sie veröffentlicht wird.
+1. Jede Tafel, jeder Monitor und jedes Overlay, das persönliche Notizen, Daten Dritter, lokale
+   Dateipfade oder Zugangsdaten zeigt, wird **unkenntlich gemacht** (verdeckt oder verwischt).
+2. Flächen, die nur **Agenten-Identität und -Status** zeigen (Name, Rolle, Badge, Position) sowie
+   eigene Aufgabentitel des Betreibers, werden nach Prüfung unbearbeitet gezeigt.
+3. Die Aufnahme wird gegen diese Richtlinie geprüft und vom Betreiber freigegeben, bevor sie
+   veröffentlicht wird.
 
 Die Screenshots in `assets/` werden nach denselben Regeln geprüft.
 

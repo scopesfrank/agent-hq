@@ -36,7 +36,7 @@ version drift) is a liability.
 third-party dependencies, no build step.
 
 **Consequence.** Nothing to install, nothing to drift, nothing to CVE. It runs as long as Node runs.
-The cost is a little more hand-written code (605 lines) instead of a framework.
+The cost is a little more hand-written code (783 lines) instead of a framework.
 
 ## ADR-4 - Polling instead of an event bus
 
@@ -69,16 +69,18 @@ privacy leak.
 **Consequence.** The office runs offline and leaks nothing to a CDN. The cost is a larger repo and
 manual updates of the vendored library.
 
-## ADR-7 - Aggregate all boards into one view
+## ADR-7 - One global board, read as a single view
 
-**Context.** Work is spread across a global board and per-project boards. A single-board view hides
-real work.
+**Context.** Work once spanned a global board plus per-project boards. A view that showed only one
+of them hid real work; a view that merged them all was the first answer.
 
-**Decision.** The board view merges the global board and all project boards into one, tagging each
-card with its board name and sorting newest-first per column.
+**Decision.** The system was consolidated onto a **single global board** (2026-12-13): the
+per-project boards were removed and every task now lives in one `kanban.db`. The board view still
+merges any board files it finds, tagging each card with its board name and sorting newest-first per
+column, so the same code scales to more boards if they ever return.
 
-**Consequence.** The human sees all pending work in one place. The cost is a merge query across
-several SQLite files per refresh, which is cheap at this scale (6 boards).
+**Consequence.** The human sees all pending work in one place, with a simpler and cheaper read (one
+SQLite file at the current scale). The merge path stays as a capability, not a dependency.
 
 ## The hard part, named
 

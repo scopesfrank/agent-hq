@@ -6,52 +6,56 @@ Jede Zahl in dieser Fallstudie ist ein **Aggregat aus der laufenden Runtime**, k
 Diese Seite dokumentiert die Werte, das Datum und die exakte Methode, damit die Zahlen auf jeder
 Maschine, die die Flotte betreibt, neu hergeleitet werden können.
 
-**Stichtag:** 12.12.2026 (Europe/Berlin).
+**Stichtag:** 13.12.2026 (Europe/Berlin).
 
 ## Die Zahlen
 
 | Kennzahl | Wert |
 |---|---|
-| Agenten in der Flotte (mit Schreibtisch) | 7 |
+| Agenten in der Flotte (mit Schreibtisch) | 10 |
 | Agenten-Profile mit eigenem Runtime-Zustand | 10 |
-| Aggregierte Aufgaben-Boards | 6 |
-| Erfasste Aufgaben über alle Boards | 63 |
-| Task-Runs | 138 |
-| Task-Events | 18.141 |
-| Task-Kommentare | 130 |
+| Aggregierte Aufgaben-Boards | 1 |
+| Erfasste Aufgaben | 64 |
+| Task-Runs | 136 |
+| Task-Events | 18.104 |
+| Task-Kommentare | 131 |
 | Verschiedene Zuständige | 8 |
-| Erfasste Agenten-Sessions | 1.339 |
-| Ausgetauschte Nachrichten | 120.290 |
+| Erfasste Agenten-Sessions | 1.407 |
+| Ausgetauschte Nachrichten | 129.092 |
 | Async-Delegationen | 66 |
-| Geplante Jobs | 7 |
-| Geplante Ausführungen | 395 |
-| - abgeschlossen | 356 |
+| Geplante Jobs | 12 |
+| Geplante Ausführungen | 402 |
+| - abgeschlossen | 363 |
 | - fehlgeschlagen | 28 |
 | - verpasst | 5 |
 | - unbekannt | 5 |
 | - abgebrochen | 1 |
 | Cron-Incidents | 13 |
-| Eigenentwickelte Codezeilen | 3.694 |
+| Eigenentwickelte Codezeilen | 5.993 |
 
 ## Verteilung der Aufgaben-Status
 
+Das eine globale Board enthält aktuell nur archivierte Zeilen: erledigte Aufgaben werden nach
+einem Aufbewahrungsfenster automatisch archiviert, deshalb sind die Live-Spalten zwischen
+aktiven Läufen leer.
+
 | Status | Anzahl |
 |---|---|
-| erledigt | 53 |
-| archiviert | 6 |
-| blockiert | 3 |
-| triage | 1 |
+| archiviert | 64 |
 
 ## Codegröße
 
 | Komponente | Zeilen |
 |---|---|
-| Bridge (`server.mjs`) | 605 |
-| 3D-Szene (`public/hq2.js`) | 2.260 |
+| Bridge (`server.mjs`) | 783 |
+| 3D-Szene (`public/hq3.js`) | 3.382 |
+| Kamerapfade (`public/camerapaths2.js`) | 369 |
+| Texturen (`public/textures2.js`) | 429 |
+| Licht (`public/lighting2.js`) | 189 |
+| Atmosphäre (`public/atmosphere2.js`) | 152 |
 | Minigames (`public/games.js`) | 507 |
-| Texturen (`public/textures.js`) | 178 |
-| Shell (`public/index.html`) | 144 |
-| **Eigenentwicklung gesamt** | **3.694** |
+| Shell (`public/index.html`) | 182 |
+| **Eigenentwicklung gesamt** | **5.993** |
 
 Eingebundener Fremdcode (Three.js und Addons) ist in der Zeilenzahl oben nicht enthalten.
 
@@ -62,7 +66,7 @@ werden `{ readOnly: true }` geöffnet; nichts wird verändert.
 
 Die Aggregation umfasst:
 
-- das globale Aufgaben-Board plus jedes Projekt-Board unter dem Kanban-Boards-Verzeichnis,
+- das eine globale Aufgaben-Board (`kanban.db`),
 - ein Runtime-`state.db` pro Profil (10 Profile),
 - die Datei der geplanten Jobs und den Store der Ausführungshistorie.
 
@@ -70,23 +74,23 @@ Repräsentative Abfragen (Pfade sind als `$HERMES_HOME` dargestellt und werden n
 veröffentlicht):
 
 ```sql
--- Aufgaben, aggregiert über das globale Board und jedes Projekt-Board
+-- Aufgaben, aggregiert über das globale Board
 SELECT status, COUNT(*) FROM tasks GROUP BY status;
-SELECT COUNT(*) FROM tasks;                 -- 63
+SELECT COUNT(*) FROM tasks;                 -- 64
 SELECT COUNT(DISTINCT assignee) FROM tasks; -- 8
 
 -- Aufgaben-Historie
-SELECT COUNT(*) FROM task_runs;             -- 138
-SELECT COUNT(*) FROM task_events;           -- 18.141
-SELECT COUNT(*) FROM task_comments;         -- 130
+SELECT COUNT(*) FROM task_runs;             -- 136
+SELECT COUNT(*) FROM task_events;           -- 18.104
+SELECT COUNT(*) FROM task_comments;         -- 131
 
 -- pro Profil state.db, summiert über alle Profile
-SELECT COUNT(*) FROM sessions;              -- 1.339
-SELECT COUNT(*) FROM messages;              -- 120.290
+SELECT COUNT(*) FROM sessions;              -- 1.407
+SELECT COUNT(*) FROM messages;              -- 129.092
 SELECT COUNT(*) FROM async_delegations;     -- 66
 
 -- geplante Automatisierung
-SELECT COUNT(*) FROM executions;            -- 395
+SELECT COUNT(*) FROM executions;            -- 402
 SELECT status, COUNT(*) FROM executions GROUP BY status;
 SELECT COUNT(*) FROM cron_incidents;        -- 13
 ```

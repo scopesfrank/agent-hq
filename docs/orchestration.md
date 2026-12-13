@@ -9,14 +9,13 @@ runtime does the dispatching.
 
 ## The task lifecycle
 
-Tasks live on one of several boards (a global board plus per-project boards). A task has a title,
-an assignee, a status and an event history. The statuses the office renders are the real
-dispatcher statuses:
+Tasks live on a single global board. A task has a title, an assignee, a status and an event
+history. The statuses the office renders are the real dispatcher statuses:
 
 `triage -> to do -> ready -> running -> blocked / review -> done -> archived`
 
-Across the live system on the case-study date: **63 tasks, 138 task runs, 18,141 task events, 130
-comments**, spread over **6 boards** and **8 distinct assignees**.
+Across the live system on the case-study date: **64 tasks, 136 task runs, 18,104 task events, 131
+comments**, on **1 board**, with **8 distinct assignees**.
 
 ## The six-step workflow the demo shows
 
@@ -61,8 +60,8 @@ A click triggers the action; a drag rotates the camera. The two do not interfere
 
 ## Scheduled automation
 
-Not all work is triggered by a human. **7 scheduled jobs** run on their own schedules
-(**395 executions** recorded, of which **356 completed**). The office surfaces them on the
+Not all work is triggered by a human. **12 scheduled jobs** run on their own schedules
+(**402 executions** recorded, of which **363 completed**). The office surfaces them on the
 whiteboard and in the daily briefing (open/blocked tasks plus the next three runs), so scheduled
 work is visible alongside human-triggered work rather than hidden in a log.
 

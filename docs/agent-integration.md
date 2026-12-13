@@ -14,18 +14,20 @@ to. The office reads this file at startup.
 
 | Agent | Role | Model family | Profile |
 |---|---|---|---|
-| Orchestrator | Routing & coordination | DeepSeek Flash | default |
-| GPT | Text & editing | GPT-class | gpt |
-| Frank Scopes | Video & audio | DeepSeek Flash | frankscopes |
-| Compliance Nerd | Review & rules | DeepSeek Flash | compliance-nerd |
-| Debuggy | Debug & analysis | GLM Flash | debuggy |
+| Oktopus | Routing & coordination | DeepSeek Flash | default |
+| Ask GPT | Text & second opinion | GPT-class | gpt |
+| Socialmedia | Video & audio | DeepSeek Flash | frankscopes |
+| Compliance | Review & rules | DeepSeek Flash | compliance-nerd |
+| Blender Pro | 3D & Blender | DeepSeek Flash | blender-nerd |
+| WhatsApp Anrufe | WhatsApp calls | DeepSeek Flash | wacall |
+| Debuggy (GLM) | Debug & analysis | GLM Flash | debuggy |
 | Senior Fullstack | Development | DeepSeek Flash | seniorfullstack |
-| UI/UX Genius | Design | DeepSeek Flash | ui-ux-genius |
+| Ui/Ux Pro | Design & UX | DeepSeek Flash | ui-ux-genius |
+| Reviewer | Editing & review | DeepSeek Flash | reviewer |
 
-Seven agents appear in the office. The runtime additionally carries profiles that have their own
-state but no desk (for example a reviewer and a call profile): **10 profiles with their own
-runtime state** in total. The office shows the seven that have a physical place; the metrics count
-all ten.
+Ten agents appear in the office, each with a physical desk. The runtime carries ten profiles with
+their own state, so the metrics count ten as well. The names above are the operator-assigned
+display titles; the office maps each one to a real runtime profile.
 
 ![Agents at their desks](../assets/hq-agents.png)
 

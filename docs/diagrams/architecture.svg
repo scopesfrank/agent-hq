@@ -72,7 +72,7 @@
   <text class="sub" x="66" y="560">sessions &#183; messages</text>
   <text class="sub" x="66" y="578">leases &#183; delegations</text>
   <rect class="box" x="228" y="514" width="164" height="76"/>
-  <text class="boxt" x="242" y="540">kanban.db + boards</text>
+  <text class="boxt" x="242" y="540">kanban.db</text>
   <text class="sub" x="242" y="560">tasks &#183; runs &#183; events</text>
   <text class="sub" x="242" y="578">comments</text>
   <rect class="box" x="404" y="514" width="164" height="76"/>

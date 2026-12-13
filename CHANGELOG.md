@@ -6,6 +6,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Changed
+- Measured scope refreshed to the **2026-12-13** snapshot: 10 agents with a desk, 64 tasks, 136 task runs, 18,104 task events, 1,407 sessions, 129,092 messages, 12 scheduled jobs, 402 executions, 5,993 first-party lines of code.
+- Consolidated the task-board model to a **single global board** (was: a global board plus per-project boards); `docs/adr/decisions.md` ADR-7 updated, and the code-size / status-distribution tables follow the one-board read.
+- Fleet table (`docs/agent-integration.md` + DE) now lists all ten agents with their operator display names.
+- Replaced the demo recording with a new, web-optimized capture (`assets/agent-hq-demo.mp4`, ~6 MB); the README now embeds a short inline preview.
 - Renamed the project from "Hermes HQ" to "Agent HQ" (repository `hermes-hq` -> `agent-hq`, demo asset `hermes-hq-demo.mp4` -> `agent-hq-demo.mp4`, all references updated).
 - Renamed the in-office panel "thought console" / "Gedanken-Console" to **Thought Board** (docs, diagrams, security policy).
 - Architecture docs: the presentation layer now documents the local GLB furniture (10 models, created in Blender, procedural geometry only as fallback) and the measured 21 collision boxes (was 15).
