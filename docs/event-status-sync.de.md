@@ -52,6 +52,9 @@ einem Event-Bus auslösen würde, steht in [ADR-4](adr/decisions.de.md).
 
 ## Frische und Ausfall
 
+Die Takte und das Sichtbarkeitsfenster unten beschreiben das laufende System; der Laufzeit-Code,
+der sie umsetzt, ist nicht Teil dieses Snapshots.
+
 - **Frische ist sichtbar.** Das Whiteboard (Crons + Flotte) aktualisiert im 30-s-Takt; Status und
   Gedanken pollen schneller. Veraltete Daten werden nie als live gezeigt: Die Szene zeigt nur, was
   der letzte Poll zurückgab.
@@ -65,8 +68,9 @@ einem Event-Bus auslösen würde, steht in [ADR-4](adr/decisions.de.md).
 
 ## Warum die letzten Session-Zeilen zählen
 
-Arbeitet ein Agent, zeigt sein Monitor die **letzten ~20 Zeilen seiner echten Session**. Das ist
-die überzeugendste Fläche im Büro: kein Statuswort, sondern die tatsächliche Ausgabe des Agenten,
+Arbeitet ein Agent, zeigt sein Monitor die **letzten ~20 Zeilen seiner echten Session**. Diese
+Anzeigegrenze beschreibt das laufende System; der Laufzeit-Code ist nicht Teil dieses Snapshots. Das
+ist die überzeugendste Fläche im Büro: kein Statuswort, sondern die tatsächliche Ausgabe des Agenten,
 gelesen aus genau dem Session-Record, den die Runtime nutzt. Es ist zugleich die Fläche, die vor
 einer Veröffentlichung am sorgfältigsten unkenntlich gemacht wird (siehe
 [SECURITY.md](../SECURITY.de.md)), weil sie aufgabenspezifischen Text enthalten kann.

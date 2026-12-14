@@ -61,11 +61,13 @@ Spiel- und Board-Overlays. Sie pollt die Bridge in einem Intervall und gleicht d
 gegen die API-Antworten ab. Nichts in der Präsentationsschicht ist eine Zustandsquelle; sie ist
 eine Projektion.
 
-Zentrale Eigenschaften:
+Zentrale Eigenschaften (der Produktcode und die Assets, die sie umsetzen, sind nicht Teil dieses
+Snapshots):
 
-- **Nur lokale Assets.** Three.js und seine Addons sind ins Repository eingebunden; zur Laufzeit
-  gibt es keinen CDN-Aufruf. Die Möbel werden aus 10 GLB-Modellen geladen, die im Repository
-  liegen (in Blender erstellt); prozedurale Geometrie ist nur der Fallback, falls ein Modell fehlt.
+- **Nur lokale Assets.** Three.js und seine Addons sind ins Produkt eingebunden; zur Laufzeit
+  gibt es keinen CDN-Aufruf. Die Möbel werden aus 10 GLB-Modellen geladen, die mit dem Produkt
+  ausgeliefert werden (in Blender erstellt); prozedurale Geometrie ist nur der Fallback, falls ein
+  Modell fehlt.
 - **Deterministischer Start mit sichtbarem Fehler.** Scheitert der Szenenaufbau, zeigt die UI ein
   Fehler-Overlay statt eines endlosen "wird aufgebaut"-Zustands.
 - **Flüssig, aber begrenzt.** Bewegung ist WASD plus Maus-Look mit 21 Kollisionsboxen; ein Agent,

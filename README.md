@@ -83,8 +83,9 @@ or delegate it, move its status, or run a brainstorm.
 
 ## Measured scope
 
-All numbers below are read from the live runtime on the case-study date and are aggregated
-and anonymized. No raw records, paths or session content are published. See
+All numbers below are aggregates from the live operation of the author's fleet on the case-study
+date, anonymized. The underlying databases and run logs are not part of this snapshot, so the
+aggregates cannot be re-derived here. See
 [Operating metrics](docs/operations-metrics.md) for the method.
 
 | Metric | Value |

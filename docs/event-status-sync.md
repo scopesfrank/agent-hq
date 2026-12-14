@@ -50,6 +50,9 @@ and what would trigger a move to an event bus.
 
 ## Freshness and failure
 
+The cadences and retention window below describe the running system; the runtime code that
+implements them is not part of this snapshot.
+
 - **Freshness is visible.** The whiteboard (crons + fleet) refreshes on a 30 s cadence; status
   and thoughts poll faster. Stale data is never shown as live: the scene only shows what the
   last poll returned.
@@ -61,7 +64,8 @@ and what would trigger a move to an event bus.
 
 ## Why the last lines of a session matter
 
-When an agent works, its monitor shows the **last ~20 lines of its real session**. This is the
+When an agent works, its monitor shows the **last ~20 lines of its real session**. This display
+limit describes the running system; the runtime code is not part of this snapshot. This is the
 single most convincing surface in the office: it is not a status word, it is the agent's actual
 output, read from the same session record the runtime uses. It is also the surface most carefully
 redacted before publication (see [SECURITY.md](../SECURITY.md)) because it can contain

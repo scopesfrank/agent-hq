@@ -58,10 +58,10 @@ The front-end is a Three.js scene (rendered with bloom and an environment light)
 game/board overlays. It polls the bridge on an interval and reconciles what it renders against
 the API responses. Nothing in the presentation layer is a source of state; it is a projection.
 
-Key properties:
+Key properties (the product code and assets that implement them are not part of this snapshot):
 
-- **Local assets only.** Three.js and its addons are vendored into the repository; there is no
-  CDN call at runtime. The furniture is loaded from 10 GLB models that ship in the repository
+- **Local assets only.** Three.js and its addons are vendored into the product; there is no
+  CDN call at runtime. The furniture is loaded from 10 GLB models shipped with the product
   (authored in Blender); procedural geometry is only the fallback if a model is missing.
 - **Deterministic boot with visible failure.** If the scene fails to build, the UI shows an
   error overlay instead of an endless "building" state.

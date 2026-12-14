@@ -86,9 +86,10 @@ Brainstorming starten.
 
 ## Gemessener Umfang
 
-Alle Zahlen unten stammen aus der laufenden Runtime am Tag der Fallstudie und sind aggregiert
-und anonymisiert. Keine Rohdatensätze, Pfade oder Session-Inhalte werden veröffentlicht. Die
-Methode steht in [Betriebskennzahlen](docs/operations-metrics.de.md).
+Alle Zahlen unten sind Aggregate aus dem Live-Betrieb der Flotte des Autors am Tag der Fallstudie
+und anonymisiert. Die zugrunde liegenden Datenbanken und Laufprotokolle sind nicht Teil dieses
+Snapshots, daher lassen sich die Aggregate hier nicht neu herleiten. Die Methode steht in
+[Betriebskennzahlen](docs/operations-metrics.de.md).
 
 | Kennzahl | Wert |
 |---|---|
@@ -113,7 +114,7 @@ Methode steht in [Betriebskennzahlen](docs/operations-metrics.de.md).
   Bus. Das ist ein bewusster Trade-off (siehe [ADR-4](docs/adr/decisions.de.md)), keine
   abgeschlossene Entscheidung.
 - **Stimmen pro Agent zurückgestellt.** Text-to-Speech pro Agent braucht die passende lokale
-  Audio-Hardware und Stimmen; es ist vorbereitet, nicht ausgeliefert.
+  Audio-Hardware und Stimmen; es ist ein Stub (Platzhalter), nicht ausgeliefert.
 - **Eine begrenzte Steuerfläche, keine vollständige Steuerzentrale.** Die Szene führt nur eine kleine
   Menge von Aktionen aus, jede explizit von einem Menschen ausgelöst: Aufgabe anlegen, zuweisen bzw.
   delegieren, ein Folgeticket öffnen, den Status einer Aufgabe ändern (freigeben / archivieren), einen

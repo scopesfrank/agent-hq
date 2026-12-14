@@ -18,10 +18,12 @@ This repository publishes two clearly separate kinds of content:
 ## What is deliberately not in this repository
 
 - **Product source code.** The Node bridge, the Three.js scene, the mini-games and the agent
-  configuration are not published. This repository contains documentation, diagrams and sanitized
-  assets only.
+  configuration are not published. This repository contains documentation, diagrams, sanitized
+  assets, the CI workflow and validator (`.github/workflows/docs-ci.yml`, `scripts/validate.py`),
+  the example aggregates (`examples/operations-metrics.json`) and the changelog.
 - **Secrets.** No API keys, tokens, `.env` files or credentials of any kind. The model key is
-  resolved server-side in the product and never crosses to the browser.
+  resolved server-side in the product and never crosses to the browser. A gitleaks secret scan
+  runs on every push and pull request (`.github/workflows/docs-ci.yml`).
 - **Operator and absolute paths.** No local filesystem paths, no user-home paths, no machine
   names.
 - **Session and channel identifiers.** No session ids, no channel ids, no message content, no model
@@ -43,24 +45,32 @@ the chat. Before any recording is published:
    unredacted; the operator's own project task titles may be shown only after review.
 3. The recording is reviewed frame by frame against this policy before publication.
 
-The current recording and screenshots were reviewed against this policy and explicitly approved
-by the operator (2026-12-13). They show the operator's own system only - no personal notes,
-third-party data, file paths, credentials or session content are visible.
+The current recording and screenshots were reviewed against this policy by the operator
+(2026-12-13). This describes the review process; the review records themselves are not part of
+this snapshot. They show the operator's own system only - no personal notes, third-party data,
+file paths, credentials or session content are visible.
 
 The screenshots in `assets/` are checked against the same rules.
 
 ## Pre-publish scan
 
-Before any public push, the working tree is scanned (read-only) for:
+Two checks run automatically in CI on every push and pull request
+(`.github/workflows/docs-ci.yml`):
 
-- secret patterns (API keys, tokens, private keys),
+- **Structure.** `scripts/validate.py` verifies that every SVG is well-formed XML, every JSON
+  parses, and every local link and `<img src>` in markdown resolves to an existing file.
+- **Secrets.** gitleaks scans the history for API keys, tokens and private keys.
+
+A manual checklist is also run before a public push (read-only):
+
 - absolute paths (user-home and drive-letter paths),
 - channel and session identifier patterns,
 - forbidden file types (`*.mp4` other than the reviewed demo, `*.db`, `*.wav`, `*.safetensors`,
   `*.glb`),
 - em dashes in docs (house style uses "-").
 
-`git ls-files` is checked to contain only expected types. Only if the scan is clean does the
+`git ls-files` is checked to contain only expected types. The manual checklist is a process; only
+its automated parts are reproducible from this snapshot. Only if the scan is clean does the
 repository go public.
 
 ## Reporting
