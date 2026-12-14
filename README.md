@@ -68,7 +68,7 @@ glance, not an investigation.
 | [Orchestration](docs/orchestration.md) | Task intake, dispatch, review and the human release gate |
 | [Governance & human control](docs/governance.md) | Fail-closed gates, the release gate, EU AI Act and privacy |
 | [Challenges & decisions](docs/adr/decisions.md) | The hard parts and the architecture decisions behind them |
-| [Operating metrics](docs/operations-metrics.md) | Anonymized, aggregated numbers from the live runtime |
+| [Operating metrics](docs/operations-metrics.md) | Anonymized, aggregated numbers from the author's live operation |
 
 ## Architecture at a glance
 

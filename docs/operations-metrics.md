@@ -3,8 +3,9 @@
 # Operating metrics (anonymized)
 
 Every number in this case study is an **aggregate read from the live runtime**, not a claim. This
-page documents the values, the date, and the exact method so the numbers can be re-derived on any
-machine that runs the fleet.
+page documents the values, the date, and the exact method; the underlying databases and run logs
+are not part of this public snapshot, so the numbers can only be re-derived on a machine that runs
+the fleet.
 
 **Snapshot date:** 2026-12-13 (Europe/Berlin).
 

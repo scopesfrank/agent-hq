@@ -70,7 +70,7 @@ und keine Untersuchung.
 | [Orchestrierung](docs/orchestration.de.md) | Aufgaben-Eingang, Dispatch, Review und das menschliche Freigabe-Gate |
 | [Governance & menschliche Kontrolle](docs/governance.de.md) | Fail-Closed-Gates, das Freigabe-Gate, EU AI Act und Datenschutz |
 | [Herausforderungen & Entscheidungen](docs/adr/decisions.de.md) | Die schwierigen Stellen und die Architekturentscheidungen dahinter |
-| [Betriebskennzahlen](docs/operations-metrics.de.md) | Anonymisierte, aggregierte Zahlen aus der laufenden Runtime |
+| [Betriebskennzahlen](docs/operations-metrics.de.md) | Anonymisierte, aggregierte Zahlen aus dem Live-Betrieb des Autors |
 
 ## Architektur auf einen Blick
 
