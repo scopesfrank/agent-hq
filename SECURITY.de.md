@@ -25,7 +25,7 @@ Dieses Repository veröffentlicht zwei klar getrennte Arten von Inhalten:
   Changelog.
 - **Secrets.** Keine API-Keys, Tokens, `.env`-Dateien oder Credentials irgendeiner Art. Der
   Modell-Key wird im Produkt serverseitig aufgelöst und wechselt nie in den Browser. Ein
-  gitleaks-Secret-Scan läuft bei jedem Push und Pull Request (`.github/workflows/docs-ci.yml`).
+  gitleaks-Secret-Scan läuft bei Pushes auf main und Pull Requests gegen main (`.github/workflows/docs-ci.yml`).
 - **Betreiber- und absolute Pfade.** Keine lokalen Dateisystempfade, keine Home-Verzeichnis-Pfade,
   keine Maschinennamen.
 - **Session- und Kanal-IDs.** Keine Session-IDs, keine Kanal-IDs, kein Nachrichteninhalt, keine
@@ -56,7 +56,7 @@ Die Screenshots in `assets/` werden nach denselben Regeln geprüft.
 
 ## Pre-Publish-Scan
 
-Zwei Prüfungen laufen automatisch in der CI bei jedem Push und Pull Request
+Zwei Prüfungen laufen automatisch in der CI bei Pushes auf main und Pull Requests gegen main
 (`.github/workflows/docs-ci.yml`):
 
 - **Struktur.** `scripts/validate.py` prüft, dass jede SVG wohlgeformtes XML ist, jede JSON

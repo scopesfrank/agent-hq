@@ -23,7 +23,7 @@ This repository publishes two clearly separate kinds of content:
   the example aggregates (`examples/operations-metrics.json`) and the changelog.
 - **Secrets.** No API keys, tokens, `.env` files or credentials of any kind. The model key is
   resolved server-side in the product and never crosses to the browser. A gitleaks secret scan
-  runs on every push and pull request (`.github/workflows/docs-ci.yml`).
+  runs on pushes to main and pull requests against main (`.github/workflows/docs-ci.yml`).
 - **Operator and absolute paths.** No local filesystem paths, no user-home paths, no machine
   names.
 - **Session and channel identifiers.** No session ids, no channel ids, no message content, no model
@@ -54,7 +54,7 @@ The screenshots in `assets/` are checked against the same rules.
 
 ## Pre-publish scan
 
-Two checks run automatically in CI on every push and pull request
+Two checks run automatically in CI on pushes to main and pull requests against main
 (`.github/workflows/docs-ci.yml`):
 
 - **Structure.** `scripts/validate.py` verifies that every SVG is well-formed XML, every JSON
