@@ -46,7 +46,7 @@ HTTP-API bereit:
 
 Zwei Designregeln halten die Bridge zusammen:
 
-1. **Standardmäßig lesend.** Jeder Runtime-Store wird `{ readOnly: true }` geöffnet. Die
+1. **Standardmäßig lesend.** Jeder Runtime-Store wird über `{ readOnly: true }`-Verbindungen gelesen; die wenigen Schreibvorgänge, die ein Mensch explizit auslöst, laufen über einen eigenen Schreibpfad. Die
    Schreibvorgänge der Bridge sind eine kleine Menge, die ein Mensch explizit auslöst: eine Aufgabe
    anlegen (`POST /api/kanban`), den Status einer Aufgabe ändern (`POST /api/kanban/move`), ein
    Brainstorming starten (`POST /api/brainstorm`, Ergebnis auf Platte) und die eigene

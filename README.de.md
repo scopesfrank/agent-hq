@@ -11,7 +11,7 @@ menschliche Aufsicht in einem Bild.
 > **Dies ist eine technische Fallstudie, nicht der Produktiv-Quellcode.** Der produktive Code
 > (der Node-Server, die Three.js-Szene, die Agenten-Konfiguration) bleibt privat. Dieses
 > Repository dokumentiert Architektur, Datenfluss und Betriebsmodell und belegt jede Zahl mit
-> einer echten Quelle. Was bewusst ausgeschlossen ist, steht in [SECURITY.md](SECURITY.md).
+> einer echten Quelle. Was bewusst ausgeschlossen ist, steht in [SECURITY.de.md](SECURITY.de.md).
 
 ## Highlights
 
@@ -23,8 +23,9 @@ menschliche Aufsicht in einem Bild.
   Agenten nicht schreiben können - das Büro zeigt *erkannte Aktivität* (einen gültigen Lease), keine
   Selbstauskunft. Ein gültiger Lease belegt Aktivität, nicht zwingend sinnvollen Fortschritt
   ([ADR-2](docs/adr/decisions.de.md)).
-- **Read-mostly by Design.** Die Bridge öffnet jeden Store nur lesend; die einzigen Schreibvorgänge
-  sind die wenigen, die ein Mensch explizit auslöst ([ADR-5](docs/adr/decisions.de.md)).
+- **Read-mostly by Design.** Die Bridge liest jeden Store über `{ readOnly: true }`-Verbindungen;
+  die wenigen Schreibvorgänge, die ein Mensch explizit auslöst, laufen über einen eigenen
+  Schreibpfad ([ADR-5](docs/adr/decisions.de.md)).
 
 ## Demo
 

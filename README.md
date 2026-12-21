@@ -22,8 +22,9 @@ combining real-time agent states, task orchestration, scheduled automation and h
 - **Honest state, within limits.** Every agent state is derived from bookkeeping the agents cannot
   write, so the office shows *detected activity* (a live lease), not a self-report. A valid lease is
   evidence of activity, not proof of useful progress ([ADR-2](docs/adr/decisions.md)).
-- **Read-mostly by design.** The bridge opens every store read-only; the only writes are the few a
-  human explicitly triggers ([ADR-5](docs/adr/decisions.md)).
+- **Read-mostly by design.** The bridge reads every store through `{ readOnly: true }` connections;
+  the few writes a human explicitly triggers go through a separate write path
+  ([ADR-5](docs/adr/decisions.md)).
 
 ## Demo
 

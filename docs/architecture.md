@@ -45,7 +45,7 @@ The bridge is a single Node process with **zero third-party dependencies** (`nod
 
 Two design rules hold the bridge together:
 
-1. **Read-mostly by default.** Every runtime store is opened `{ readOnly: true }`. The bridge's
+1. **Read-mostly by default.** Every runtime store is read through `{ readOnly: true }` connections; the few writes a human explicitly triggers go through a separate write path. The bridge's
    writes are a small set a human explicitly triggers: create a task (`POST /api/kanban`), move a
    task's status (`POST /api/kanban/move`), run a brainstorm (`POST /api/brainstorm`, result written
    to disk) and the office chat's own memory file.
