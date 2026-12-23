@@ -31,7 +31,7 @@ The bridge is a single Node process with **zero third-party dependencies** (`nod
 
 | Endpoint | Method | Reads / writes |
 |---|---|---|
-| `/api/bots` | GET | the fleet definition (name, role, model, persona) |
+| `/api/bots` | GET | the fleet, read live from the profile configuration (name, role, model, persona) |
 | `/api/status` | GET | real agent activity derived from `state.db` turn leases |
 | `/api/chat` | POST | proxies a chat turn to the agent's model (key stays server-side) |
 | `/api/crons` | GET | scheduled jobs and their next run |

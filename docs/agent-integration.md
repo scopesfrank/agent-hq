@@ -8,26 +8,31 @@ model.
 
 ## The fleet
 
-The fleet is declared in one file (kept private in the product repo). Each entry defines a name,
-a role, a model, a color, a desk position, a persona and - crucially - the **profile** it maps
-to. The office reads this file at startup.
+The office keeps no fleet list of its own; it reads the fleet from the agent runtime itself. Every
+profile under `$HERMES_HOME/profiles/` (plus the default profile) is an agent. The display name
+comes from the profile's `profile.yaml` (`ui_meta.hermes-bots.title`), the model from
+`model.default` in its `config.yaml`; the profile color is used unless the overlay sets one. A
+small overlay (`bots.json`) only contributes presentation (role label, color, accent, desk index,
+persona fallback, plus a name/model fallback for profiles that carry nothing) - it cannot override
+a profile's model. The list is reloaded every 60 s, so a new profile appears without a server
+restart; only two legacy profiles (`unixnerd`, `windows-nerd`) are skipped.
 
 | Agent | Role | Model family | Profile |
 |---|---|---|---|
 | Oktopus | Routing & coordination | DeepSeek Flash | default |
-| Ask GPT | Text & second opinion | GPT-class | gpt |
-| Socialmedia | Video & audio | DeepSeek Flash | frankscopes |
+| Ask GPT | Second opinion & red team | GPT-class | gpt |
+| Author | Scriptwriting & video | GPT-class | frankscopes |
 | Compliance | Review & rules | DeepSeek Flash | compliance-nerd |
 | Blender Pro | 3D & Blender | DeepSeek Flash | blender-nerd |
-| WhatsApp Anrufe | WhatsApp calls | DeepSeek Flash | wacall |
 | Debuggy (GLM) | Debug & analysis | GLM Flash | debuggy |
 | Senior Fullstack | Development | DeepSeek Flash | seniorfullstack |
 | Ui/Ux Pro | Design & UX | DeepSeek Flash | ui-ux-genius |
 | Reviewer | Editing & review | DeepSeek Flash | reviewer |
 
-Ten agents appear in the office, each with a physical desk. The runtime carries ten profiles with
-their own state, so the metrics count ten as well. The names above are the operator-assigned
-display titles; the office maps each one to a real runtime profile.
+As of 2026-12-23, nine agents stand in the office, each with a physical desk. The metrics snapshot
+of 2026-12-13 still counts ten profiles, because the profile for WhatsApp calls was removed from
+the fleet after that. The names above are the operator-assigned display titles; the office maps
+each one to a real runtime profile.
 
 ![Agents at their desks](../assets/hq-agents.png)
 
@@ -64,6 +69,7 @@ outside the console (see [governance.md](governance.md)).
 ## Model notes
 
 Models are named at the family level here on purpose. The exact model ids are configuration, not
-architecture, and they change over time. What is architectural is the shape: a **cheap fast model
-for the bulk of the fleet** and a **stronger model for the editing role**, resolved per profile
-from configuration rather than hard-coded.
+architecture, and they change over time. The fleet uses three model families: a fast flash model
+for the bulk of it, a flash model from a different family for debugging, and a GPT-class model for
+second opinion and scriptwriting/authoring. What is architectural is the shape: each profile
+resolves its model from its own configuration; only a global fallback remains for profiles without one.

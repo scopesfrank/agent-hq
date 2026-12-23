@@ -32,7 +32,7 @@ HTTP-API bereit:
 
 | Endpunkt | Methode | Liest / schreibt |
 |---|---|---|
-| `/api/bots` | GET | die Flottendefinition (Name, Rolle, Modell, Persona) |
+| `/api/bots` | GET | die Flotte, live aus den Profilkonfigurationen gelesen (Name, Rolle, Modell, Persona) |
 | `/api/status` | GET | echte Agentenaktivität aus Turn-Leases in `state.db` |
 | `/api/chat` | POST | proxy't einen Chat-Turn zum Modell des Agenten (Key bleibt serverseitig) |
 | `/api/crons` | GET | geplante Jobs und ihr nächster Lauf |

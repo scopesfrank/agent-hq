@@ -8,26 +8,32 @@ ein einzelnes Modell.
 
 ## Die Flotte
 
-Die Flotte ist in einer Datei deklariert (im Produkt-Repo privat gehalten). Jeder Eintrag
-definiert Name, Rolle, Modell, Farbe, Schreibtischposition, Persona und - entscheidend - das
-**Profil**, auf das er zeigt. Das Büro liest diese Datei beim Start.
+Das Büro besitzt keine eigene Flottenliste, sondern liest die Flotte aus der Agent-Runtime selbst:
+Jedes Profil unter `$HERMES_HOME/profiles/` (plus das Default-Profil) ist ein Agent. Der
+Anzeigename kommt aus der `profile.yaml` des Profils (`ui_meta.hermes-bots.title`), das Modell aus
+`model.default` seiner `config.yaml`; die Profilfarbe gilt, solange das Overlay keine setzt. Ein
+kleines Overlay (`bots.json`) liefert nur Darstellung (Rollenlabel, Farbe, Akzent,
+Schreibtischindex, Persona-Fallback sowie Name-/Modell-Fallback, wenn ein Profil nichts trägt) - ein
+Modell des Profils kann es nicht überschreiben. Die Liste wird alle 60 s neu geladen - ein neues
+Profil erscheint ohne Serverneustart; nur zwei Altprofile (`unixnerd`, `windows-nerd`) werden
+übersprungen.
 
 | Agent | Rolle | Modellfamilie | Profil |
 |---|---|---|---|
 | Oktopus | Routing & Koordination | DeepSeek Flash | default |
-| Ask GPT | Texte & Zweitmeinung | GPT-Klasse | gpt |
-| Socialmedia | Video & Audio | DeepSeek Flash | frankscopes |
+| Ask GPT | Zweitmeinung & Red-Team | GPT-Klasse | gpt |
+| Author | Skript-Autorenschaft & Video | GPT-Klasse | frankscopes |
 | Compliance | Prüfung & Regeln | DeepSeek Flash | compliance-nerd |
 | Blender Pro | 3D & Blender | DeepSeek Flash | blender-nerd |
-| WhatsApp Anrufe | WhatsApp-Anrufe | DeepSeek Flash | wacall |
 | Debuggy (GLM) | Debug & Analyse | GLM Flash | debuggy |
 | Senior Fullstack | Entwicklung | DeepSeek Flash | seniorfullstack |
 | Ui/Ux Pro | Design & UX | DeepSeek Flash | ui-ux-genius |
 | Reviewer | Lektorat & Review | DeepSeek Flash | reviewer |
 
-Zehn Agenten erscheinen im Büro, jeder mit eigenem Schreibtisch. Die Runtime trägt zehn Profile mit
-eigenem Zustand; die Kennzahlen zählen dementsprechend zehn. Die Namen oben sind die vom Betreiber
-vergebenen Anzeigenamen; das Büro bildet jeden auf ein echtes Runtime-Profil ab.
+Im Büro stehen Stand 2026-12-23 neun Agenten, jeder mit eigenem Schreibtisch. Die
+Kennzahlen-Aufnahme vom 2026-12-13 zählt noch zehn Profile, weil das Profil für WhatsApp-Anrufe
+danach aus der Flotte entfernt wurde. Die Namen oben sind die vom Betreiber vergebenen
+Anzeigenamen; das Büro bildet jeden auf ein echtes Runtime-Profil ab.
 
 ![Agenten an ihren Schreibtischen](../assets/hq-agents.png)
 
@@ -65,6 +71,7 @@ Betreiber-Änderungen, außerhalb der Konsole vorgenommen (siehe [governance.de.
 ## Hinweise zu den Modellen
 
 Modelle sind hier bewusst auf Familienebene genannt. Die exakten Modell-IDs sind Konfiguration,
-nicht Architektur, und ändern sich über die Zeit. Architektonisch ist die Form: ein **günstiges
-schnelles Modell für den Großteil der Flotte** und ein **stärkeres Modell für die Lektorats-Rolle**,
-je Profil aus der Konfiguration aufgelöst statt hart verdrahtet.
+nicht Architektur, und ändern sich über die Zeit. Die Flotte nutzt drei Modellfamilien: ein
+schnelles Flash-Modell für den Großteil, ein Flash-Modell einer anderen Familie fürs Debugging und
+ein GPT-klassiges Modell für Zweitmeinung und Skript/Autor. Architektonisch ist die Form: jedes
+Profil löst sein Modell aus seiner eigenen Konfiguration auf; nur ein globaler Fallback bleibt für Profile ohne eigene Angabe.
