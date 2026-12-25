@@ -29,11 +29,13 @@ Profil erscheint ohne Serverneustart; nur zwei Altprofile (`unixnerd`, `windows-
 | Senior Fullstack | Entwicklung | DeepSeek Flash | seniorfullstack |
 | Ui/Ux Pro | Design & UX | DeepSeek Flash | ui-ux-genius |
 | Reviewer | Lektorat & Review | DeepSeek Flash | reviewer |
+| Previewer | Vorabprüfung aller Inhalte | DeepSeek Flash | previewer |
 
-Im Büro stehen Stand 2026-12-23 neun Agenten, jeder mit eigenem Schreibtisch. Die
-Kennzahlen-Aufnahme vom 2026-12-13 zählt noch zehn Profile, weil das Profil für WhatsApp-Anrufe
-danach aus der Flotte entfernt wurde. Die Namen oben sind die vom Betreiber vergebenen
-Anzeigenamen; das Büro bildet jeden auf ein echtes Runtime-Profil ab.
+Im Büro stehen Stand 2026-12-25 zehn Agenten, jeder mit eigenem Schreibtisch. Die
+Kennzahlen-Aufnahme vom 2026-12-13 zählt ebenfalls zehn Profile: damals war das Profil für
+WhatsApp-Anrufe noch dabei, das danach aus der Flotte entfernt wurde; `previewer` kam am 25.12.2026
+hinzu. Die Namen oben sind die vom Betreiber vergebenen Anzeigenamen; das Büro bildet jeden auf ein
+echtes Runtime-Profil ab.
 
 ![Agenten an ihren Schreibtischen](../assets/hq-agents.png)
 

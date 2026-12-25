@@ -28,11 +28,12 @@ restart; only two legacy profiles (`unixnerd`, `windows-nerd`) are skipped.
 | Senior Fullstack | Development | DeepSeek Flash | seniorfullstack |
 | Ui/Ux Pro | Design & UX | DeepSeek Flash | ui-ux-genius |
 | Reviewer | Editing & review | DeepSeek Flash | reviewer |
+| Previewer | Pre-review of all content | DeepSeek Flash | previewer |
 
-As of 2026-12-23, nine agents stand in the office, each with a physical desk. The metrics snapshot
-of 2026-12-13 still counts ten profiles, because the profile for WhatsApp calls was removed from
-the fleet after that. The names above are the operator-assigned display titles; the office maps
-each one to a real runtime profile.
+As of 2026-12-25, ten agents stand in the office, each with a physical desk. The metrics snapshot
+of 2026-12-13 also counts ten profiles: it covered the profile for WhatsApp calls, since removed
+from the fleet, while `previewer` joined on 2026-12-25. The names above are the
+operator-assigned display titles; the office maps each one to a real runtime profile.
 
 ![Agents at their desks](../assets/hq-agents.png)
 
