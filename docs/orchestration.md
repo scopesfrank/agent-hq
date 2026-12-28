@@ -39,7 +39,7 @@ driven by the runtime, and step 5 is a real gate.
 
 ## How a task is created from the office
 
-Two entry points, both writing real tasks:
+Three entry points, all writing real tasks:
 
 - **Direct task.** The board's input field creates a task on the global board, optionally with an
   assignee, via `POST /api/kanban`.

@@ -16,7 +16,7 @@ combining real-time agent states, task orchestration, scheduled automation and h
 ## Highlights
 
 - **A live view in production, not a mock.** The scene renders the state of a real, running
-  multi-agent fleet - sessions, task board, scheduled jobs - read read-only from the runtime.
+  multi-agent fleet - sessions, task board, scheduled jobs - read from the runtime, read-only.
 - **Spatial oversight.** A browser 3D office: walk the room, each agent at its desk, its monitor
   showing the last lines of its real session.
 - **Honest state, within limits.** Every agent state is derived from bookkeeping the agents cannot

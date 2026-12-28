@@ -41,7 +41,7 @@ Statuswechsel sichtbar, von der Runtime getrieben, und Schritt 5 ist ein echtes 
 
 ## Wie eine Aufgabe aus dem Büro entsteht
 
-Zwei Einstiegspunkte, beide schreiben echte Aufgaben:
+Drei Einstiegspunkte, alle schreiben echte Aufgaben:
 
 - **Direkte Aufgabe.** Das Eingabefeld des Boards legt per `POST /api/kanban` eine Aufgabe auf dem
   globalen Board an, optional mit Zuständigem.
