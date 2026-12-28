@@ -12,7 +12,7 @@ Eingangsfläche; die Runtime übernimmt das Verteilen.
 Aufgaben liegen auf einem einzigen globalen Board. Eine Aufgabe hat Titel, Zuständigen, Status und
 eine Ereignishistorie. Die im Büro gerenderten Status sind die echten Dispatcher-Status:
 
-`triage -> to do -> ready -> läuft -> blockiert / review -> erledigt -> archiv`
+`triage -> to do -> ready -> running (läuft) -> blocked (blockiert) / review -> done (erledigt) -> archived (archiviert)`
 
 Über das laufende System am Tag der Fallstudie: **64 Aufgaben, 136 Task-Runs, 18.104 Task-Events,
 131 Kommentare**, auf **1 Board**, mit **8 verschiedenen Zuständigen**.
