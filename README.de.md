@@ -90,7 +90,9 @@ Brainstorming starten.
 Alle Zahlen unten sind Aggregate aus dem Live-Betrieb der Flotte des Autors am Tag der Fallstudie
 und anonymisiert. Die zugrunde liegenden Datenbanken und Laufprotokolle sind nicht Teil dieses
 Snapshots, daher lassen sich die Aggregate hier nicht neu herleiten. Die Methode steht in
-[Betriebskennzahlen](docs/operations-metrics.de.md).
+[Betriebskennzahlen](docs/operations-metrics.de.md); der vollständige Satz steht zusätzlich als
+maschinenlesbares Aggregat in
+[examples/operations-metrics.json](examples/operations-metrics.json).
 
 | Kennzahl | Wert |
 |---|---|

@@ -56,19 +56,28 @@ Die Screenshots in `assets/` werden nach denselben Regeln geprüft.
 
 ## Pre-Publish-Scan
 
-Zwei Prüfungen laufen automatisch in der CI bei Pushes auf main und Pull Requests gegen main
+Drei Prüfungen laufen automatisch in der CI bei Pushes auf main und Pull Requests gegen main
 (`.github/workflows/docs-ci.yml`):
 
-- **Struktur.** `scripts/validate.py` prüft, dass jede SVG wohlgeformtes XML ist, jede JSON
-  parst und jeder lokale Link und jedes `<img src>` im Markdown auf eine existierende Datei zeigt.
+- **Struktur und Publikationsregeln.** `scripts/validate.py` prüft, dass jede SVG wohlgeformtes
+  XML ist, jede JSON parst und jeder lokale Link und jedes `<img src>` im Markdown auf eine
+  existierende Datei zeigt. Derselbe Lauf setzt die automatisierten Publikationsregeln dieser
+  Seite durch: keine absoluten Pfade (Home-Verzeichnis- und Laufwerkspfade), keine verbotenen
+  Dateitypen (`*.mp4` außer der geprüften Demo, `*.db`, `*.wav`, `*.safetensors`, `*.glb`) und
+  keine Em-Dashes in Markdown-Dokumenten (Hausstil nutzt "-"). Seine eigenen Tests laufen im
+  selben Job (`python -m unittest discover -s scripts -p "test_*.py"`).
+- **Kennzahlen-Konsistenz.** `scripts/check_metrics.py` vergleicht jede Kennzahlen-Zeile in
+  `docs/operations-metrics.md`, `docs/operations-metrics.de.md`, `README.md` und `README.de.md`
+  mit `examples/operations-metrics.json`.
 - **Secrets.** gitleaks scannt die Historie auf API-Keys, Tokens und private Schlüssel.
 
-Zusätzlich wird vor jedem öffentlichen Push eine manuelle Checkliste (lesend) abgearbeitet:
+Zusätzlich wird vor jedem öffentlichen Push eine manuelle Checkliste (lesend) abgearbeitet. Diese
+Punkte bleiben manuell, weil sie menschliche Bewertung brauchen:
 
-- absolute Pfade (Home-Verzeichnis- und Laufwerkspfade),
 - Kanal- und Session-ID-Muster,
-- verbotene Dateitypen (`*.mp4` außer der geprüften Demo, `*.db`, `*.wav`, `*.safetensors`, `*.glb`),
-- Em-Dashes in der Doku (Hausstil nutzt "-").
+- inhaltliche Prüfung: keine Aufgabentexte, Session-Inhalte, Modell-Prompts oder -Ausgaben,
+  persönliche Notizen oder Daten Dritter in Prosa, Screenshots oder der Demo-Aufnahme,
+- die Prüfung der Demo-Aufnahme Bild für Bild (siehe oben).
 
 `git ls-files` wird geprüft, um nur erwartete Typen zu enthalten. Die manuelle Checkliste ist ein
 Prozess; aus diesem Snapshot reproduzierbar sind nur ihre automatisierten Teile. Nur bei sauberem

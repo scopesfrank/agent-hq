@@ -7,7 +7,10 @@ page documents the values, the date, and the exact method; the underlying databa
 are not part of this public snapshot, so the numbers can only be re-derived on a machine that runs
 the fleet.
 
-**Snapshot date:** 2026-12-13 (Europe/Berlin).
+**Snapshot date:** 2026-12-13 (Europe/Berlin). The same numbers are published as
+machine-readable aggregates in
+[examples/operations-metrics.json](../examples/operations-metrics.json); `scripts/check_metrics.py`
+keeps the tables below in sync with that file.
 
 ## The numbers
 

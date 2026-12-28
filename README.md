@@ -87,7 +87,9 @@ or delegate it, move its status, or run a brainstorm.
 All numbers below are aggregates from the live operation of the author's fleet on the case-study
 date, anonymized. The underlying databases and run logs are not part of this snapshot, so the
 aggregates cannot be re-derived here. See
-[Operating metrics](docs/operations-metrics.md) for the method.
+[Operating metrics](docs/operations-metrics.md) for the method; the full set of numbers is also
+published as machine-readable aggregates in
+[examples/operations-metrics.json](examples/operations-metrics.json).
 
 | Metric | Value |
 |---|---|

@@ -54,20 +54,28 @@ The screenshots in `assets/` are checked against the same rules.
 
 ## Pre-publish scan
 
-Two checks run automatically in CI on pushes to main and pull requests against main
+Three checks run automatically in CI on pushes to main and pull requests against main
 (`.github/workflows/docs-ci.yml`):
 
-- **Structure.** `scripts/validate.py` verifies that every SVG is well-formed XML, every JSON
-  parses, and every local link and `<img src>` in markdown resolves to an existing file.
+- **Structure and publication rules.** `scripts/validate.py` verifies that every SVG is
+  well-formed XML, every JSON parses, and every local link and `<img src>` in markdown resolves to
+  an existing file. The same run enforces the automated publication rules from this page:
+  no absolute paths (user-home and drive-letter paths), no forbidden file types (`*.mp4` other
+  than the reviewed demo, `*.db`, `*.wav`, `*.safetensors`, `*.glb`) and no em dashes in markdown
+  docs (house style uses "-"). Its own tests run in the same job
+  (`python -m unittest discover -s scripts -p "test_*.py"`).
+- **Metrics consistency.** `scripts/check_metrics.py` compares every metric row in
+  `docs/operations-metrics.md`, `docs/operations-metrics.de.md`, `README.md` and `README.de.md`
+  against `examples/operations-metrics.json`.
 - **Secrets.** gitleaks scans the history for API keys, tokens and private keys.
 
-A manual checklist is also run before a public push (read-only):
+A manual checklist is still run before a public push (read-only). These parts stay manual because
+they need a human judgement:
 
-- absolute paths (user-home and drive-letter paths),
 - channel and session identifier patterns,
-- forbidden file types (`*.mp4` other than the reviewed demo, `*.db`, `*.wav`, `*.safetensors`,
-  `*.glb`),
-- em dashes in docs (house style uses "-").
+- content review: no task bodies, session content, model prompts or outputs, personal notes or
+  third-party data in prose, screenshots or the demo recording,
+- the frame-by-frame review of the demo recording (see above).
 
 `git ls-files` is checked to contain only expected types. The manual checklist is a process; only
 its automated parts are reproducible from this snapshot. Only if the scan is clean does the

@@ -7,7 +7,9 @@ Diese Seite dokumentiert die Werte, das Datum und die exakte Methode; die zugrun
 Datenbanken und Laufprotokolle sind nicht Teil dieses öffentlichen Snapshots, daher lassen sich
 die Zahlen nur auf einer Maschine neu herleiten, die die Flotte betreibt.
 
-**Stichtag:** 13.12.2026 (Europe/Berlin).
+**Stichtag:** 13.12.2026 (Europe/Berlin). Dieselben Zahlen stehen als maschinenlesbare Aggregate in
+[examples/operations-metrics.json](../examples/operations-metrics.json); `scripts/check_metrics.py`
+hält die Tabellen unten mit dieser Datei synchron.
 
 ## Die Zahlen
 
