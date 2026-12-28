@@ -72,11 +72,11 @@ Wirkungsradius des beobachtenden Systems ist eine Handvoll wohldefinierter Opera
 **Kontext.** Ein CDN-Aufruf zur Laufzeit ist eine Abhängigkeit von Dritten, ein
 Verfügbarkeitsrisiko und ein Datenschutz-Leck.
 
-**Entscheidung.** Three.js und seine Addons sind ins Repository eingebunden und werden lokal
+**Entscheidung.** Three.js und seine Addons sind ins Produkt eingebunden und werden lokal
 ausgeliefert.
 
-**Konsequenz.** Das Büro läuft offline und leakt nichts an ein CDN. Der Preis ist ein größeres Repo
-und manuelle Updates der eingebundenen Bibliothek.
+**Konsequenz.** Das Büro läuft offline und leakt nichts an ein CDN. Der Preis ist ein größeres
+Produkt-Repository und manuelle Updates der eingebundenen Bibliothek.
 
 ## ADR-7 - Ein globales Board, als eine Sicht gelesen
 

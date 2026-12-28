@@ -67,10 +67,10 @@ observing system is a handful of well-understood operations.
 **Context.** A CDN call at runtime is a dependency on a third party, an availability risk and a
 privacy leak.
 
-**Decision.** Three.js and its addons are vendored into the repository and served locally.
+**Decision.** Three.js and its addons are vendored into the product and served locally.
 
-**Consequence.** The office runs offline and leaks nothing to a CDN. The cost is a larger repo and
-manual updates of the vendored library.
+**Consequence.** The office runs offline and leaks nothing to a CDN. The cost is a larger product
+repository and manual updates of the vendored library.
 
 ## ADR-7 - One global board, read as a single view
 
